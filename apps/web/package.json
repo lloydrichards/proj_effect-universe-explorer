@@ -1,0 +1,30 @@
+{
+  "name": "client-react-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "dev": "vp dev",
+    "type-check": "tsc --noEmit",
+    "preview": "vp preview",
+    "clean": "git clean -xdf .cache .turbo dist node_modules",
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "@effect/atom-react": "4.2.0",
+    "effect": "4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@effect/platform-browser": "4.2.0"
+  },
+  "devDependencies": {
+    "@repo/config-typescript": "workspace:*",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
+    "vitest": "^5.1.0",
+    "vite-plus": "1.6.0"
+  }
+}

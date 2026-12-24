@@ -1,0 +1,42 @@
+{
+  "name": "proj-effect-universe-explorer",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "@effect/platform-node-shared": "4.2.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0"
+  },
+  "packageManager": "bun@1.4.2",
+  "scripts": {
+    "check": "bun run lint && bun run type-check",
+    "type-check": "vp run -r type-check",
+    "build": "bun run --cwd apps/web build",
+    "dev": "bun run --cwd apps/web dev",
+    "clean": "vp cache clean && vp run --no-cache --filter \"./apps/**\" --filter \"./packages/**\" clean && git clean -xdf node_modules .cache dist tsconfig.tsbuildinfo",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "telemetry:up": "bash tools/telemetry/telemetry-compose.sh up -d --wait",
+    "telemetry:down": "bash tools/telemetry/telemetry-compose.sh down",
+    "test": "vp run -r test",
+    "prepare": "effect-tsgo patch --oxlint",
+    "preview": "bun run --cwd apps/web preview"
+  },
+  "devDependencies": {
+    "vite-plus": "1.6.0",
+    "oxfmt": "^0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2006",
+    "vitest": "^5.1.0",
+    "@effect/tsgo": "0.74.1",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/config-typescript"
+  ]
+}

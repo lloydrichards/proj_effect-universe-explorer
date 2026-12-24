@@ -1,0 +1,16 @@
+# Explorer plan
+
+## Data and graph
+
+The [release snapshot](https://raw.githubusercontent.com/jpowersdev/effect-universe/main/data/releases.json) is public and permits cross-origin fetches. The browser worker downloads and decodes it and builds a directed Effect Graph. Each edge runs from consumer to dependency and retains the declaring version, range and dependency kind. The first projection aggregates all retained versions into one edge per distinct indexed pair, excludes self-links and counts weakly connected groups. Link counts describe declarations among indexed packages. A package can still have external dependencies if the indexed projection shows it as isolated.
+
+The checked snapshot held 2,004 packages and 2,351 releases and was about 173 KB over gzip. The [package index](https://github.com/jpowersdev/effect-universe/blob/main/data/index.json) adds selected versions, descriptions and repository enrichment. Load it when a view needs those fields. The index's selected version can differ from npm's `latest` tag. Check both generation stamps and label lag when using the two files together. Pin a source revision for fixtures and comparisons while the live app follows upstream.
+
+## Build order
+
+1. **Package exploration.** Build one directed layout from the worker's projected nodes and edges. Start with the degree of direct consumers and a searchable package inspector with range, version and dependency-kind evidence. Offer a selected-release scope once index enrichment is available. Keep the Effect Graph and evidence lookup in the worker and send compact, serializable view models.
+2. **Bridges and Consumers.** Consumers measures incoming package links and groups distinct repositories when identity is available. Bridges uses an undirected projection to find articulation packages and the sizes of the pieces they connect. Apply lenses to the same positions and camera, mute context, and make clearing selection restore candidates in place. Keep layout state in the renderer and analytics in Effect Graph.
+3. **Clusters and comparison.** Compare runtime, required peer, and optional peer weights on a fixed projection. Evaluate graph-goodies for finer cuts only when the native graph results need it. The existing graph-goodies code is private to its workspace, so a reusable package with a verified Effect version is a prerequisite to adding it as a dependency. [Atlas-pinned graph-goodies source](https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/package.json)
+4. **Rubric evidence.** Report direct declarations and distinct consuming repositories as adoption evidence, declared ranges as compatibility evidence, and bridge impact as a prompt for migration investigation. Include the upstream snapshot, projection, and missing repository counts so reviewers can reproduce the result. The topology provides evidence for the [issue #2 rubric](https://github.com/jpowersdev/effect-universe/issues/2).
+
+Use small graph fixtures to check edge semantics. Test a pinned full catalog for parity and a live fetch separately. Profile first load and tab switches on mobile before deciding whether to move force computation off the main thread as well.

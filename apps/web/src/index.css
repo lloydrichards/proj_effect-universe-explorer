@@ -1,0 +1,70 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light dark;
+  color: CanvasText;
+  background: Canvas;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+header {
+  margin-block-end: 2.5rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin-block: 0 0.75rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+section {
+  border: 1px solid color-mix(in srgb, CanvasText 22%, Canvas);
+  border-radius: 0.75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.section-heading {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font: inherit;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+  border-block: 1px solid color-mix(in srgb, CanvasText 22%, Canvas);
+  padding-block: 1rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.55rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+[role="status"]:empty {
+  margin: 0;
+}

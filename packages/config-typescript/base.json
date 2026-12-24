@@ -1,0 +1,190 @@
+{
+  "$schema": "../../node_modules/@effect/tsgo/schema.json",
+  "display": "Default",
+  "compilerOptions": {
+    "moduleResolution": "bundler",
+
+    "module": "ESNext",
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "types": [],
+    "moduleDetection": "force",
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "useDefineForClassFields": true,
+    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": false,
+    "preserveWatchOutput": true,
+    "removeComments": false,
+    "sourceMap": true,
+    "allowImportingTsExtensions": false,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "barrelImportPackages": ["effect"],
+        "effectFn": ["inferred-span", "untraced"],
+        "ignoreEffectSuggestionsInTscExitCode": true,
+        "allowedUnstableApis": [
+          "@effect/ai-anthropic/AnthropicClient",
+          "@effect/ai-anthropic/AnthropicLanguageModel",
+          "@effect/atom-react/Hooks",
+          "@effect/platform-browser/BrowserSocket",
+          "@effect/platform-browser/BrowserWorker",
+          "@effect/platform-browser/BrowserWorkerRunner",
+          "@effect/platform-bun/BunFileSystem",
+          "@effect/platform-bun/BunHttpServer",
+          "@effect/platform-bun/BunPath",
+          "@effect/platform-bun/BunRuntime",
+          "@effect/platform-bun/BunServices",
+          "@effect/platform-deno",
+          "@effect/platform-node",
+          "@effect/platform-node-shared/NodeCrypto",
+          "@effect/sql-pg",
+          "@effect/sql-sqlite-bun/SqliteClient",
+          "@effect/sql-sqlite-bun/SqliteMigrator",
+          "@effect/sql-sqlite-node",
+          "effect/FileSystem",
+          "effect/Graph",
+          "effect/observability/Otlp",
+          "effect/Path",
+          "effect/PlatformError",
+          "effect/Stdio",
+          "effect/Terminal",
+          "effect/ai/Chat",
+          "effect/ai/LanguageModel",
+          "effect/ai/McpProtocol",
+          "effect/ai/McpServer",
+          "effect/ai/Prompt",
+          "effect/ai/Response",
+          "effect/ai/Tool",
+          "effect/ai/Toolkit",
+          "effect/cli/Argument",
+          "effect/cli/Command",
+          "effect/cli/Flag",
+          "effect/cli/Prompt",
+          "effect/crypto/SecureRandom",
+          "effect/devtools/DevTools",
+          "effect/http-api/HttpApi",
+          "effect/http-api/HttpApiBuilder",
+          "effect/http-api/HttpApiClient",
+          "effect/http-api/HttpApiEndpoint",
+          "effect/http-api/HttpApiGroup",
+          "effect/http-api/HttpApiSchema",
+          "effect/http/FetchHttpClient",
+          "effect/http/HttpClient",
+          "effect/http/HttpClientRequest",
+          "effect/http/HttpClientResponse",
+          "effect/http/HttpRouter",
+          "effect/http/HttpServer",
+          "effect/reactivity/AsyncResult",
+          "effect/reactivity/Atom",
+          "effect/reactivity/AtomRpc",
+          "effect/rpc/Rpc",
+          "effect/rpc/RpcClient",
+          "effect/rpc/RpcClientError",
+          "effect/rpc/RpcGroup",
+          "effect/rpc/RpcSerialization",
+          "effect/rpc/RpcServer",
+          "effect/sql/SqlClient"
+        ],
+        "allowedExperimentalApis": [
+          "effect/ai/McpClient",
+          "effect/ai/McpClientError"
+        ],
+        "includeSuggestionsInTsc": true,
+        "diagnosticSeverity": {
+          "abortControllerInEffect": "error",
+          "asyncFunction": "error",
+          "cryptoRandomUUID": "error",
+          "cryptoRandomUUIDInEffect": "error",
+          "extendsNativeError": "error",
+          "globalConsole": "error",
+          "globalConsoleInEffect": "error",
+          "globalDate": "error",
+          "globalDateInEffect": "error",
+          "globalFetch": "error",
+          "globalFetchInEffect": "error",
+          "globalRandom": "error",
+          "globalRandomInEffect": "error",
+          "globalTimers": "error",
+          "globalTimersInEffect": "error",
+          "instanceOfSchema": "error",
+          "layerMergeAllWithDependencies": "error",
+          "missingEffectServiceDependency": "error",
+          "newPromise": "error",
+          "nodeBuiltinImport": "error",
+          "globalJson": "error",
+          "globalJsonInEffect": "error",
+          "processEnv": "error",
+          "processEnvInEffect": "error",
+          "schemaNumber": "error",
+          "schemaSyncInEffect": "error",
+          "unsafeEffectTypeAssertion": "error"
+        },
+        "overrides": [
+          {
+            "include": ["../../apps/*/src/api/UpstreamItems.ts"],
+            "options": {
+              "allowedUnstableApis": [
+                "effect/http/FetchHttpClient",
+                "effect/http/HttpRouter",
+                "effect/http/HttpServerResponse#json"
+              ],
+              "allowedExperimentalApis": [
+                "effect/graphql/GraphQLProtocol#layerHttp"
+              ]
+            }
+          },
+          {
+            "include": ["../../apps/*/src/graphql/Items.ts"],
+            "options": {
+              "allowedExperimentalApis": [
+                "effect/graphql/GraphQL#query",
+                "effect/graphql/GraphQLClient#make",
+                "effect/graphql/GraphQLGroup#make"
+              ]
+            }
+          },
+          {
+            "include": [
+              "../../apps/*/src/fixtures/discord-ping.ts",
+              "../../apps/*/src/fixtures/github-issue.ts"
+            ],
+            "options": {
+              "diagnosticSeverity": {
+                "nodeBuiltinImport": "off"
+              }
+            }
+          },
+          {
+            "include": ["../../**/*.test.ts", "../../**/*.test.tsx"],
+            "options": {
+              "diagnosticSeverity": {
+                "asyncFunction": "off",
+                "nodeBuiltinImport": "off",
+                "globalJson": "off",
+                "globalJsonInEffect": "off"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "exclude": ["node_modules", "dist", "build", ".next", "coverage"]
+}

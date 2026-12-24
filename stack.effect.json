@@ -1,0 +1,26 @@
+{
+  "$schema": "https://stack-effect.lloydrichards.dev/schemas/v1/stack.effect.schema.json",
+  "name": "proj_effect-universe-explorer",
+  "runtime": {
+    "_tag": "bun"
+  },
+  "typescript": "7",
+  "lint": "oxlint",
+  "format": "oxfmt",
+  "test": "vitest",
+  "monorepo": "vite-plus",
+  "telemetry": {
+    "traces": true,
+    "metrics": true,
+    "logs": true
+  },
+  "catalogs": [
+    {
+      "name": "official"
+    },
+    {
+      "name": "labs",
+      "url": "https://stack-effect.lloydrichards.dev/registry/v1/labs.json"
+    }
+  ]
+}
