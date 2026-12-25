@@ -1,0 +1,468 @@
+.hud :is(.node-mark, .edge-mark, .graph-node)[data-role="context"] {
+  color: color-mix(in srgb, var(--hud-dependency) 35%, var(--hud-border));
+}
+.hud :is(.node-mark, .edge-mark, .graph-node)[data-role="consumer"] {
+  color: var(--hud-consumer);
+}
+.hud :is(.node-mark, .edge-mark, .graph-node)[data-role="dependency"] {
+  color: var(--hud-dependency);
+}
+.hud :is(.node-mark, .edge-mark, .graph-node)[data-role="selected"] {
+  color: var(--hud-accent);
+}
+.edge-mark[data-role="context"] {
+  opacity: 0.46;
+}
+.network [data-faded],
+.network .graph-node,
+.edge-mark {
+  transition:
+    opacity var(--hud-transition),
+    color var(--hud-transition);
+}
+.network [data-faded="true"] {
+  opacity: 0.14;
+}
+.ambient-links {
+  stroke: var(--hud-muted);
+  stroke-opacity: 0.22;
+  stroke-width: 0.7;
+}
+.network .ambient-node {
+  pointer-events: all;
+  cursor: pointer;
+  stroke: transparent;
+  fill: color-mix(in srgb, var(--hud-dependency) 72%, var(--hud-border));
+  fill-opacity: 0.56;
+}
+.network .ambient-node:hover {
+  fill: var(--hud-focus);
+  fill-opacity: 1;
+}
+.network .edge-hit {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.network .graph-node {
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.network .node-hit {
+  pointer-events: all;
+}
+.network .graph-node[data-muted="true"] {
+  opacity: 0.35;
+}
+.network .graph-node:hover .node-focus,
+.network .graph-node:focus-visible .node-focus {
+  stroke: var(--hud-focus);
+  stroke-width: 1.5;
+}
+.network .graph-node:focus-visible {
+  outline: none;
+}
+.network .graph-node:is(:focus-visible, :hover) {
+  opacity: 1;
+}
+.network text {
+  font: 400 var(--hud-control) var(--hud-mono);
+  fill: currentColor;
+  user-select: none;
+}
+.network .node-label[data-visible="false"] {
+  display: none;
+}
+.network .graph-node:is(:hover, :focus-visible) .node-label {
+  display: block;
+}
+.network .node-label rect {
+  fill: var(--hud-ground);
+}
+.network [data-role="context"] .node-label {
+  color: var(--hud-muted);
+}
+.network [data-role="selected"] .node-label rect {
+  fill: var(--hud-panel);
+}
+.network [data-role="selected"] .node-label text {
+  fill: var(--hud-ink);
+  font-weight: 500;
+}
+[data-compact="true"] .network text,
+.network .node-count {
+  font-size: var(--hud-label);
+}
+.network .node-count {
+  fill: var(--hud-ink);
+  paint-order: stroke;
+  stroke: var(--hud-ground);
+  stroke-width: 4;
+}
+.network {
+  user-select: none;
+}
+.graph-guide .graph-intro,
+.graph-intro a,
+.graph-toolbar,
+.graph-toolbar > label:not(.hud-check),
+.trace-strip,
+.trace-step,
+.graph-tuning,
+.trace-releases {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.graph-guide .graph-intro {
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+.guide .graph-intro h1 {
+  margin: 0;
+}
+.graph-intro a {
+  font-size: var(--hud-control);
+  gap: 0.5rem;
+}
+.graph-intro svg,
+.trace-step button:last-child svg {
+  transform: rotate(180deg);
+}
+.guide .graph-intro + p {
+  max-width: none;
+}
+.guide .graph-example {
+  margin-top: 1.25rem;
+}
+.guide .graph-example .hud-frame {
+  padding: 0;
+}
+.graph-toolbar {
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+}
+.force-options .hud-choices label,
+.graph-toolbar .hud-choices label {
+  padding-inline: 0.5rem;
+}
+.force-options .hud-choices label {
+  gap: 0.375rem;
+  padding-inline: 0.25rem;
+}
+.graph-toolbar > label:not(.hud-check) {
+  font-size: var(--hud-control);
+  color: var(--hud-muted);
+}
+.graph-toolbar select {
+  height: var(--hud-target);
+  padding: 0 0.75rem;
+  color: var(--hud-ink);
+  font: 400 var(--hud-control) var(--hud-mono);
+  background: var(--hud-ground);
+  border: 1px solid var(--hud-border);
+  border-radius: var(--hud-radius);
+}
+.demo-map {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: clamp(23rem, 51dvh, 36rem);
+  border-block: 1px solid var(--hud-line);
+  background-color: var(--hud-ground);
+  background-image: radial-gradient(
+    circle,
+    var(--hud-grid) 1px,
+    transparent 1.3px
+  );
+  background-position: center;
+  background-size: 24px 24px;
+  --gap: 1rem;
+}
+.demo-map .map-pane {
+  inset: 0 0 4.25rem;
+  isolation: isolate;
+}
+.demo-map .map-home {
+  inset: 0;
+}
+.demo-map .legend {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.75rem;
+  gap: 1.25rem;
+  pointer-events: none;
+}
+.demo-map .camera-controls {
+  display: flex;
+  align-items: center;
+  background: var(--hud-panel);
+  border: 1px solid var(--hud-line);
+  border-radius: var(--hud-radius);
+}
+.demo-map .camera-controls button {
+  border: none;
+  color: var(--hud-muted);
+}
+.demo-map .camera-controls :focus-visible {
+  outline-offset: -3px;
+}
+.graph-guide .trace-strip {
+  padding: 0.625rem 1.25rem;
+  gap: 1.5rem;
+  min-height: 4.75rem;
+  border-top: 1px solid var(--hud-line);
+  justify-content: space-between;
+}
+.trace-step {
+  order: 1;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  font: var(--hud-control) var(--hud-mono);
+}
+.trace-step button {
+  width: var(--hud-target);
+  padding: 0;
+}
+.trace-releases {
+  gap: 0.25rem 1.5rem;
+  color: var(--hud-muted);
+  font-size: var(--hud-control);
+  margin-top: 0.25rem;
+}
+.trace-releases code {
+  color: var(--hud-ink);
+}
+.graph-tuning {
+  margin-top: 1.25rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--hud-line);
+  gap: 1.5rem;
+}
+.graph-tuning .hud-field {
+  flex: 1;
+  max-width: 30rem;
+}
+.graph-tuning .hud-check {
+  margin-left: auto;
+}
+.node-specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 1.5rem;
+  gap: 1.5rem;
+}
+.node-specs svg {
+  display: block;
+  margin-left: -0.5rem;
+}
+.node-specs p,
+.graph-rule p,
+.edge-spec p {
+  font-size: var(--hud-control);
+}
+.edge-specs {
+  margin: 2rem 0 1rem;
+  border-bottom: 1px solid var(--hud-line);
+}
+.edge-spec,
+.graph-rule {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 9.25rem 12rem minmax(0, 1fr);
+  gap: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--hud-line);
+}
+.graph-guide .edge-spec p,
+.graph-guide .graph-rule p:first-child,
+.graph-guide .graph-rule > p {
+  margin: 0;
+}
+.graph-guide .graph-rule {
+  grid-template-columns: minmax(12rem, 32%) 1fr;
+  align-items: baseline;
+}
+.graph-guide h2 + .graph-rule {
+  margin-top: 1.5rem;
+}
+.graph-guide details {
+  border-top: 1px solid var(--hud-line);
+}
+@media (max-width: 72rem) {
+  .graph-toolbar > label:not(.hud-check) {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 64rem) {
+  .graph-toolbar {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+  }
+  .graph-toolbar .hud-choices,
+  .graph-toolbar .hud-check {
+    justify-self: end;
+  }
+}
+@media (max-width: 54rem) {
+  .graph-toolbar {
+    gap: 0.75rem;
+  }
+  .graph-toolbar > label:not(.hud-check) {
+    justify-content: space-between;
+  }
+  .graph-toolbar .hud-choices {
+    width: 100%;
+  }
+  .graph-tuning {
+    gap: 0.75rem;
+  }
+  .graph-tuning .hud-check {
+    margin-left: 0;
+  }
+  .demo-map .legend {
+    gap: 0.75rem;
+  }
+  .node-specs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .edge-spec {
+    grid-template-columns: 9.25rem 1fr;
+    gap: 0.5rem 1.5rem;
+  }
+  .edge-spec p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 42rem) {
+  .graph-guide .graph-intro {
+    gap: 0.25rem;
+    margin-top: 1rem;
+  }
+  .graph-toolbar {
+    display: flex;
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  .graph-toolbar > label:not(.hud-check) {
+    min-width: 0;
+    flex: 1;
+  }
+  .graph-toolbar select {
+    padding: 0 0.25rem;
+    width: 100%;
+  }
+  .graph-guide .graph-example {
+    margin-top: 1rem;
+  }
+  .demo-map {
+    height: 22rem;
+    --gap: 0.75rem;
+  }
+  .demo-map .map-pane {
+    inset: 2rem 0 4rem;
+  }
+  .demo-map .legend {
+    inset: 0.75rem 0 auto;
+    justify-content: space-evenly;
+    gap: 0.25rem;
+  }
+  .demo-map .legend .hud-key {
+    gap: 0.375rem;
+    font-size: var(--hud-label);
+  }
+  .graph-guide .trace-strip {
+    padding: 0.5rem 0.75rem;
+    gap: 0.375rem;
+    min-height: 6.5rem;
+    flex-wrap: nowrap;
+  }
+  .graph-guide .trace-strip [role="status"] {
+    width: 100%;
+    font-size: var(--hud-control);
+  }
+  .trace-step {
+    gap: 0.25rem;
+  }
+  .trace-step span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .trace-releases {
+    display: grid;
+  }
+  .graph-tuning .hud-field {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .graph-guide .graph-rule {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .graph-guide .edge-spec {
+    column-gap: 0.5rem;
+  }
+  .graph-guide .node-specs {
+    gap: 1rem;
+  }
+  .graph-guide h3 {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 36rem) {
+  .graph-guide .trace-strip {
+    min-height: 7.25rem;
+  }
+  .trace-releases {
+    font-size: var(--hud-label);
+  }
+  .graph-guide .graph-intro + p {
+    font-size: var(--hud-control);
+    margin-top: 0.5rem;
+  }
+}
+@media (max-width: 24rem) {
+  .graph-guide .trace-strip {
+    padding-inline: 0.5rem;
+  }
+  .trace-step {
+    flex-direction: column;
+  }
+  .graph-toolbar {
+    padding: 0.5rem;
+  }
+  .graph-toolbar .hud-choices label {
+    padding-inline: 0.125rem;
+    font-size: var(--hud-label);
+  }
+  .demo-map .legend .hud-key {
+    gap: 0.25rem;
+  }
+  .demo-map .legend .hud-key:before {
+    width: 0.4rem;
+    height: 0.4rem;
+  }
+  .graph-toolbar .hud-check {
+    font-size: var(--hud-label);
+    gap: 0.25rem;
+  }
+}
+@media (forced-colors: active) {
+  .node-mark,
+  .edge-mark,
+  .network {
+    forced-color-adjust: none;
+  }
+  .hud :is(.node-mark, .edge-mark, .graph-node)[data-role="context"] {
+    color: CanvasText;
+  }
+  .edge-mark[data-role="context"] {
+    opacity: 1;
+  }
+}

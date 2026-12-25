@@ -1,0 +1,93 @@
+@font-face {
+  font-family: "Chakra Petch";
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/chakra-petch-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+}
+
+.hud {
+  color-scheme: dark;
+  --hud-ground: #14171c;
+  --hud-panel: #1b1f25;
+  --hud-hover: #24333c;
+  --hud-line: #323942;
+  --hud-border: #626e7d;
+  --hud-ink: #e1e6ec;
+  --hud-muted: #a1aab6;
+  --hud-accent: #89d5e4;
+  --hud-on-accent: #102329;
+  --hud-consumer: #78cdb8;
+  --hud-dependency: #b5adf0;
+  --hud-ready: #9ecd99;
+  --hud-error: #ed97a0;
+  --hud-focus: #f4d592;
+
+  --hud-sans: system-ui, sans-serif;
+  --hud-display: "Chakra Petch", var(--hud-sans);
+  --hud-mono: "JetBrains Mono", ui-monospace, monospace;
+  --hud-label: 0.75rem;
+  --hud-control: 0.875rem;
+  --hud-body: 1rem;
+  --hud-heading: 1.5rem;
+  --hud-title: 2.25rem;
+  --hud-unit: 0.25rem;
+  --hud-target: 2.75rem;
+  --hud-radius: 5px;
+  --hud-grid: color-mix(in srgb, var(--hud-line) 58%, transparent);
+  --hud-transition: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--hud-ink);
+  background: var(--hud-ground);
+  font: var(--hud-body)/1.55 var(--hud-sans);
+  font-variant-numeric: tabular-nums;
+  accent-color: var(--hud-accent);
+  caret-color: var(--hud-accent);
+}
+
+.hud[data-theme="light"] {
+  color-scheme: light;
+  --hud-ground: #f6f7f9;
+  --hud-panel: #ffffff;
+  --hud-hover: #e3edf2;
+  --hud-line: #d3d9df;
+  --hud-border: #7e8895;
+  --hud-ink: #242a32;
+  --hud-muted: #525e6d;
+  --hud-accent: #006875;
+  --hud-on-accent: #ffffff;
+  --hud-consumer: #136952;
+  --hud-dependency: #5f50a0;
+  --hud-ready: #086749;
+  --hud-error: #b52341;
+  --hud-focus: #7028b2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud {
+    --hud-transition: 0s;
+  }
+}
+@media (forced-colors: active) {
+  .hud,
+  .hud[data-theme] {
+    --hud-ground: Canvas;
+    --hud-panel: Canvas;
+    --hud-hover: Canvas;
+    --hud-line: GrayText;
+    --hud-border: ButtonText;
+    --hud-ink: CanvasText;
+    --hud-muted: CanvasText;
+    --hud-accent: LinkText;
+    --hud-on-accent: Canvas;
+    --hud-consumer: VisitedText;
+    --hud-dependency: LinkText;
+    --hud-ready: CanvasText;
+    --hud-error: CanvasText;
+    --hud-focus: Highlight;
+  }
+}
