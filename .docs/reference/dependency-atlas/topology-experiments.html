@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Effect Universe · Topology experiments</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('report-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --color-paper: light-dark(oklch(0.985 0.002 255), oklch(0.19 0.006 255));
+      --color-surface: light-dark(oklch(0.998 0.001 255), oklch(0.235 0.006 255));
+      --color-note: light-dark(oklch(0.955 0.006 255), oklch(0.285 0.008 255));
+      --color-ink: light-dark(oklch(0.25 0.008 255), oklch(0.93 0.005 255));
+      --color-muted: light-dark(oklch(0.48 0.012 255), oklch(0.70 0.010 255));
+      --color-rule: light-dark(oklch(0.86 0.007 255), oklch(0.37 0.009 255));
+      --color-rule-strong: light-dark(oklch(0.68 0.011 255), oklch(0.55 0.010 255));
+      --color-edge: light-dark(#526273, #a8b4c1);
+      --color-link: light-dark(oklch(0.43 0.100 250), oklch(0.75 0.085 250));
+      --color-info: light-dark(oklch(0.43 0.145 250), oklch(0.79 0.115 250));
+      --color-info-surface: light-dark(oklch(0.95 0.030 250), oklch(0.27 0.035 250));
+      --color-success: light-dark(oklch(0.40 0.135 151), oklch(0.80 0.125 151));
+      --color-success-surface: light-dark(oklch(0.95 0.035 151), oklch(0.27 0.035 151));
+      --color-warning: light-dark(oklch(0.43 0.130 65), oklch(0.84 0.125 75));
+      --color-warning-surface: light-dark(oklch(0.96 0.045 80), oklch(0.29 0.040 70));
+      --color-danger: light-dark(oklch(0.43 0.165 28), oklch(0.80 0.145 28));
+      --color-danger-surface: light-dark(oklch(0.95 0.035 28), oklch(0.28 0.045 28));
+      --color-data-1: light-dark(oklch(0.50 0.185 300), oklch(0.76 0.155 300));
+      --color-data-2: light-dark(oklch(0.48 0.150 230), oklch(0.78 0.130 230));
+      --color-data-3: light-dark(oklch(0.45 0.125 175), oklch(0.77 0.125 175));
+      --color-data-4: light-dark(oklch(0.48 0.175 345), oklch(0.78 0.145 345));
+      --color-data-5: light-dark(oklch(0.50 0.160 45), oklch(0.81 0.145 55));
+      --color-data-6: light-dark(oklch(0.45 0.155 265), oklch(0.76 0.135 265));
+      --color-code: light-dark(oklch(0.22 0.009 255), oklch(0.14 0.006 255));
+      --color-code-ink: oklch(0.94 0.004 255);
+      --color-syntax-comment: oklch(0.72 0.018 255);
+      --color-syntax-keyword: oklch(0.78 0.145 300);
+      --color-syntax-string: oklch(0.80 0.125 151);
+      --color-syntax-number: oklch(0.84 0.125 75);
+      --color-syntax-type: oklch(0.80 0.105 220);
+      --color-syntax-function: oklch(0.79 0.115 250);
+      --color-print-paper: #fff;
+      --color-print-ink: #111;
+      --color-print-muted: #333;
+
+      --surface-page: var(--color-paper);
+      --surface-raised: var(--color-surface);
+      --surface-note: var(--color-note);
+      --surface-code: var(--color-code);
+      --text-primary: var(--color-ink);
+      --text-secondary: var(--color-muted);
+      --text-link: var(--color-link);
+      --text-code: var(--color-code-ink);
+      --border-subtle: var(--color-rule);
+      --border-strong: var(--color-rule-strong);
+      --surface-info: var(--color-info-surface);
+      --surface-success: var(--color-success-surface);
+      --surface-warning: var(--color-warning-surface);
+      --surface-danger: var(--color-danger-surface);
+      --state-info: var(--color-info);
+      --state-success: var(--color-success);
+      --state-warning: var(--color-warning);
+      --state-danger: var(--color-danger);
+      --state-inferred: var(--state-info);
+      --state-verified: var(--state-success);
+      --state-open: var(--state-warning);
+      --state-risk: var(--state-danger);
+
+      --font-reading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-technical: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --text-display-1: clamp(2.25rem, 5vw, 3rem);
+      --text-display-2: clamp(1.8rem, 4vw, 2.25rem);
+      --text-heading-1: clamp(1.4rem, 3vw, 1.65rem);
+      --text-heading-2: 1.2rem;
+      --text-heading-3: 1rem;
+      --text-body-1: 1rem;
+      --text-body-2: 0.875rem;
+      --text-label-1: 0.75rem;
+      --leading-tight: 1.25;
+      --leading-body: 1.65;
+      --measure: 50rem;
+      --measure-wide: 72rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --space-1: 0.375rem;
+      --space-2: 0.75rem;
+      --space-3: 1.25rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4.5rem;
+
+      /* Component roles. Extend these before adding component CSS. */
+      --panel-surface: var(--surface-raised);
+      --panel-border: var(--border-subtle);
+      --diagram-edge: var(--color-edge);
+      --diagram-node: var(--surface-raised);
+      --diagram-text: var(--text-primary);
+      --panel-radius: var(--radius-md);
+      --control-surface: var(--surface-raised);
+      --control-surface-hover: var(--surface-note);
+      --control-border: var(--color-edge);
+      --control-accent: var(--text-link);
+      --control-invalid: var(--state-danger);
+      --inline-code-surface: var(--surface-note);
+      --inline-code-border: var(--border-subtle);
+      --inline-code-text: var(--text-primary);
+      --syntax-comment: var(--color-syntax-comment);
+      --syntax-keyword: var(--color-syntax-keyword);
+      --syntax-string: var(--color-syntax-string);
+      --syntax-number: var(--color-syntax-number);
+      --syntax-type: var(--color-syntax-type);
+      --syntax-function: var(--color-syntax-function);
+      --focus-ring: var(--text-link);
+      --focus-ring-width: 0.1875rem;
+      --focus-ring-offset: 0.1875rem;
+    }
+
+    html[data-theme="light"] { color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; background: var(--surface-page); color: var(--text-primary); font: var(--text-body-1)/var(--leading-body) var(--font-reading); overflow-wrap: break-word; }
+    main { inline-size: min(calc(100% - 2rem), var(--measure)); margin-inline: auto; padding-block: var(--space-5) var(--space-6); }
+    main.wide { inline-size: min(calc(100% - 2rem), var(--measure-wide)); }
+    :is(header, section, nav, footer, figure, details, article, aside) { min-inline-size: 0; }
+    main > section { margin-block-start: var(--space-6); }
+    :is(h1, h2, h3, h4, h5, h6) { margin: 0; font: inherit; text-wrap: balance; }
+    .display-1, .display-2, .heading-1, .heading-2, .heading-3 { font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; }
+    .display-1 { font-size: var(--text-display-1); letter-spacing: -0.04em; }
+    .display-2 { font-size: var(--text-display-2); letter-spacing: -0.035em; }
+    .heading-1 { font-size: var(--text-heading-1); letter-spacing: -0.025em; }
+    .heading-2 { font-size: var(--text-heading-2); letter-spacing: -0.012em; }
+    .heading-3 { font-size: var(--text-heading-3); }
+    .body-1 { font-size: var(--text-body-1); line-height: var(--leading-body); }
+    .body-2 { font-size: var(--text-body-2); line-height: 1.55; }
+    .label-1 { font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .code-1 { font: var(--text-body-2)/1.55 var(--font-technical); }
+    section > :is(h3, h4, h5, h6):not(:first-child) { margin-block-start: var(--space-4); }
+    :is(h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
+    :is(p, ul, ol, dl, table, blockquote, pre) { margin-block: var(--space-3) 0; }
+    :is(ul, ol) { padding-inline-start: 1.35rem; }
+    li + li { margin-top: var(--space-1); }
+    li > :is(ul, ol) { margin-block: var(--space-1) 0; }
+    dt { margin-top: var(--space-3); font-weight: 700; }
+    dd { margin: var(--space-1) 0 0; }
+    a { color: var(--text-link); text-decoration-thickness: from-font; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 0.13em; }
+    hr { margin-block: var(--space-5); border: 0; border-block-start: 1px solid var(--border-subtle); }
+    code, kbd, samp, .mono { font-family: var(--font-technical); }
+    :not(pre) > code { padding: 0.12em 0.35em; border: 1px solid var(--inline-code-border); border-radius: var(--radius-sm); background: var(--inline-code-surface); color: var(--inline-code-text); font-size: 0.92em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    pre { overflow: auto; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-code); color: var(--text-code); white-space: pre; tab-size: 2; }
+    pre code { font-size: var(--text-body-2); }
+    pre.mermaid { display: flex; justify-content: center; background: var(--surface-raised); color: var(--text-primary); white-space: pre-wrap; }
+    pre.mermaid svg { max-inline-size: 100%; block-size: auto; }
+    .hljs-comment, .hljs-quote { color: var(--syntax-comment); font-style: italic; }
+    .hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--syntax-keyword); }
+    .hljs-string, .hljs-regexp, .hljs-template-tag, .hljs-template-variable { color: var(--syntax-string); }
+    .hljs-number, .hljs-symbol, .hljs-bullet { color: var(--syntax-number); }
+    .hljs-type, .hljs-built_in, .hljs-title.class_, .hljs-variable.language_ { color: var(--syntax-type); }
+    .hljs-title.function_, .hljs-property, .hljs-attr { color: var(--syntax-function); }
+    .hljs-meta, .hljs-params { color: var(--text-code); }
+    blockquote { margin-inline: 0; padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--border-strong); color: var(--text-secondary); }
+    table { inline-size: 100%; border-collapse: collapse; font-size: var(--text-body-2); font-variant-numeric: tabular-nums; }
+    caption, figcaption { color: var(--text-secondary); font-size: var(--text-body-2); text-align: left; }
+    caption { margin-bottom: var(--space-2); }
+    th, td { padding: var(--space-2); border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+    th { font-weight: 700; }
+    figure { margin: var(--space-4) 0 0; }
+    figure > img, figure > svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+    figure > figcaption { margin-top: var(--space-2); }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    :root { accent-color: var(--control-accent); caret-color: var(--control-accent); }
+    :where(button, input, select, textarea) { font: inherit; }
+    :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]), select, textarea) { inline-size: min(100%, 32rem); min-block-size: 2.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--control-surface); color: var(--text-primary); }
+    textarea { min-block-size: 7rem; resize: vertical; }
+    ::placeholder { color: var(--text-secondary); opacity: 1; }
+    fieldset { margin: var(--space-3) 0 0; padding: var(--space-3); border: 1px solid var(--panel-border); border-radius: var(--panel-radius); }
+    legend, label { font-weight: 650; }
+    :where(input, select, textarea)[aria-invalid="true"] { border-color: var(--control-invalid); }
+    :where(button, input, select, textarea):disabled { cursor: not-allowed; opacity: 0.58; }
+    :where(input[type="checkbox"], input[type="radio"]) { inline-size: 1.125rem; block-size: 1.125rem; vertical-align: -0.15em; }
+    :where(input[type="range"], progress, meter) { inline-size: min(100%, 22rem); accent-color: var(--control-accent); }
+    button { min-block-size: 2.75rem; padding: 0.45rem 0.75rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--control-surface); color: var(--text-primary); font: inherit; cursor: pointer; touch-action: manipulation; }
+    button:not(:disabled):hover { background: var(--control-surface-hover); }
+    :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+    :target { scroll-margin-block-start: var(--space-4); }
+    .skip-link { position: fixed; z-index: 10; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); transform: translateY(-200%); padding: var(--space-2); border-radius: var(--radius-sm); background: var(--panel-surface); }
+    .skip-link:focus { transform: none; }
+    .report-header { padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+    .eyebrow, .meta, .state { font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .eyebrow, .meta { color: var(--text-secondary); }
+    .lede { max-inline-size: 46rem; margin-top: var(--space-3); color: var(--text-secondary); font-size: 1.08rem; }
+    .report-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
+    .orientation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
+    section > .orientation { margin-top: var(--space-3); }
+    .summary-card { padding: var(--space-3); border: 1px solid var(--panel-border); border-radius: var(--panel-radius); background: var(--panel-surface); }
+    .summary-card.info { border-color: var(--state-info); background: var(--surface-info); }
+    .summary-card.success { border-color: var(--state-success); background: var(--surface-success); }
+    .summary-card.warning { border-color: var(--state-warning); background: var(--surface-warning); }
+    .summary-card.error { border-color: var(--state-danger); background: var(--surface-danger); }
+    .summary-card > b { display: block; margin-bottom: var(--space-1); font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .toc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--border-subtle); font: var(--text-label-1)/1.5 var(--font-technical); }
+    .toc strong { color: var(--text-primary); }
+    .toc a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--text-secondary); text-decoration: none; }
+    .toc a:hover { color: var(--text-link); text-decoration: underline; }
+    :is(.callout, .figure, details) { border: 1px solid var(--panel-border); border-radius: var(--panel-radius); background: var(--panel-surface); }
+    .callout { margin-top: var(--space-3); padding: var(--space-3); border-inline-start: 3px solid var(--border-strong); }
+    .callout.verified { border-inline-start-color: var(--state-verified); background: var(--surface-success); }
+    .callout.inferred { border-inline-start-color: var(--state-inferred); background: var(--surface-info); }
+    .callout.open { border-inline-start-color: var(--state-open); background: var(--surface-warning); }
+    .callout.risk { border-inline-start-color: var(--state-risk); background: var(--surface-danger); }
+    .callout > :last-child, details > :last-child { margin-bottom: 0; }
+    .state.verified { color: var(--state-verified); }
+    .state.inferred { color: var(--state-inferred); }
+    .state.open { color: var(--state-open); }
+    .state.risk { color: var(--state-risk); }
+    .figure { padding: var(--space-3); }
+    details { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); }
+    summary { padding-block: var(--space-1); font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .source-ref { display: inline-block; margin-top: var(--space-2); padding: 0.18rem 0.35rem; border-radius: var(--radius-sm); background: var(--surface-note); font: var(--text-label-1)/1.45 var(--font-technical); }
+    .report-footer { inline-size: min(calc(100% - 2rem), var(--measure)); margin: 0 auto; padding-block: var(--space-3); border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--text-body-2); }
+    .theme-toggle[hidden] { display: none; }
+    .theme-toggle { position: fixed; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); font-size: var(--text-body-2); }
+    .table-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    .data-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding: 0; list-style: none; }
+    .data-key li { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; }
+    .data-swatch { inline-size: 1rem; block-size: 1rem; border: 1px solid var(--border-strong); border-radius: 0.2rem; background: var(--data-color); }
+    .data-swatch[data-color="1"] { --data-color: var(--color-data-1); }
+    .data-swatch[data-color="2"] { --data-color: var(--color-data-2); }
+    .data-swatch[data-color="3"] { --data-color: var(--color-data-3); }
+    .data-swatch[data-color="4"] { --data-color: var(--color-data-4); }
+    .data-swatch[data-color="5"] { --data-color: var(--color-data-5); }
+    .data-swatch[data-color="6"] { --data-color: var(--color-data-6); }
+
+    @media (max-width: 40rem) {
+      :root { --space-5: 2.25rem; --space-6: 3.25rem; }
+      main { inline-size: min(calc(100% - 1.25rem), var(--measure)); }
+      .theme-toggle { position: static; float: right; margin: var(--space-2); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-contrast: more) {
+      :root { --text-secondary: var(--text-primary); --border-subtle: var(--border-strong); }
+      a { text-decoration-thickness: 0.12em; }
+    }
+    @media (forced-colors: active) {
+      :root {
+        --diagram-edge: CanvasText;
+        --diagram-node: Canvas;
+        --diagram-text: CanvasText;
+        --focus-ring: Highlight;
+        --state-verified: CanvasText;
+        --state-inferred: CanvasText;
+        --state-open: CanvasText;
+        --state-risk: CanvasText;
+      }
+      :is(.callout, .summary-card, .figure, details) { border-color: CanvasText; }
+      :is(button, a, summary):focus-visible { outline-color: Highlight; }
+    }
+    @media print {
+      html, html[data-theme="dark"], html[data-theme="light"] { color-scheme: light; --surface-page: var(--color-print-paper); --surface-raised: var(--color-print-paper); --text-primary: var(--color-print-ink); --text-secondary: var(--color-print-muted); }
+      body { background: var(--surface-page); color: var(--text-primary); }
+      main, main.wide, .report-footer { inline-size: 100%; max-inline-size: none; padding: 0; }
+      .skip-link, .theme-toggle, .screen-only { display: none !important; }
+      a { color: inherit; }
+      pre, pre.mermaid { background: var(--color-print-paper); color: var(--color-print-ink); }
+      [class^="hljs-"], [class*=" hljs-"] { color: inherit; }
+      thead { display: table-header-group; }
+      tr, figcaption { break-inside: avoid; }
+      h1, h2, h3 { break-after: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+      .table-scroll { overflow: visible; }
+      details::details-content { content-visibility: visible; }
+    }
+  </style>
+<link rel="icon" href="data:,">
+<style>:root {
+  --topology-accent: light-dark(#593baa, #c4b0ff);
+  --topology-teal: light-dark(#067466, #65d3bd);
+  --topology-visited: light-dark(#525e75, #a5b3d3);
+}
+.skip-link:not(:focus) { opacity: 0; }
+#main-content { padding-block-start: clamp(1.7rem, 5vw, 3.7rem); }
+.topology-header { border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.45rem; }
+.topology-header .display-1 { max-width: 25ch; margin-block: .4rem .6rem; }
+.topology-header .lede { max-width: 77ch; }
+.snapshot { font: 650 .78rem/1.5 var(--font-technical); color: var(--text-secondary); margin: 0; }
+.study-order { display: grid; gap: 0 1.35rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: .8rem 0; }
+.study-order article { border-top: 1px solid var(--border-subtle); padding-block: .72rem; }
+.study-order h3 { font-size: 1rem; font-weight: 700; margin-block: 0 .2rem; }
+.study-order p { margin: 0; font-size: .88rem; color: var(--text-secondary); }
+.research-section { padding-top: 1.35rem; border-top: 1px solid var(--border-subtle); }
+.research-section p { max-width: 80ch; }
+.research-section ul:not(.bar-pairs) { max-width: 83ch; }
+.research-section li, code { overflow-wrap: anywhere; }
+.source-line { margin-top: .64rem; font-size: .82rem; display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .2rem; }
+.source-line a { overflow-wrap: anywhere; }
+.prototype { padding-inline: .75rem; }
+.prototype summary { font-weight: 690; }
+.prototype-frame {
+  display: block; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  width: 100%; height: 540px; background: var(--surface-raised); margin-bottom: .5rem;
+}
+.delta-table, .release-table { max-width: 47rem; width: 100%; font-size: .87rem; }
+.delta-table :is(th,td), .release-table :is(th,td) {
+  min-width: 0; overflow-wrap: anywhere; padding: .42rem .5rem;
+}
+.delta-table td { text-align: end; font-variant-numeric: tabular-nums; }
+.delta-chart { margin-block: 1rem; padding: .8rem .9rem; max-width: 47rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+.delta-chart figcaption { margin-bottom: .35rem; font-weight: 700; }
+.delta-key { display: flex; flex-wrap: wrap; gap: .25rem .8rem; font-size: .76rem; color: var(--text-secondary); }
+.delta-dot { display: inline-block; width: .55rem; height: .55rem; margin-inline-end: .3rem; border-radius: 50%; }
+.delta-dot.full, .bar-full { background: var(--topology-visited); }
+.delta-dot.selected, .bar-selected { background: var(--topology-teal); }
+.bar-pairs { display: grid; margin: 0; padding: 0; gap: .65rem; list-style: none; }
+.bar-pairs li { margin: 0; }
+.bar-pairs code { margin-bottom: .18rem; display: inline-block; }
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) 2.15rem; align-items: center; gap: .3rem; font: .75rem/1.4 var(--font-technical); }
+.bar-row .bar { display: block; width: var(--bar); min-height: .42rem; border-radius: .15rem; }
+.bar-row span:last-child { text-align: end; font-variant-numeric: tabular-nums; }
+@media (max-width: 620px) {
+  main.wide { inline-size: calc(100% - 1.2rem); }
+  .study-order { grid-template-columns: minmax(0, 1fr); }
+  .prototype { padding-inline: .4rem; }
+  .delta-table :is(th,td), .release-table :is(th,td) { padding: .28rem .25rem; }
+  .release-table { table-layout: fixed; width: 100%; font-size: .75rem; }
+}
+@media (forced-colors: active) {
+  .bar, .delta-dot { forced-color-adjust: none; }
+  .bar-full, .delta-dot.full { background: GrayText; }
+  .bar-selected, .delta-dot.selected { background: Highlight; }
+}
+@media print {
+  .prototype { display: none; }
+  .topology-header { padding-block-end: .5rem; }
+  .study-order article, .delta-chart { break-inside: avoid; }
+  .bar-full, .delta-dot.full { background: #505050; }
+  .bar-selected, .delta-dot.selected { background: #206d61; }
+}
+</style></head><body>
+    <a class="skip-link" href="#main-content">Skip to report</a>
+    <main id="main-content" class="wide" tabindex="-1">
+      <header class="topology-header">
+        <p class="snapshot">npm snapshot · Dec 18, 2026 · 1,908 indexed packages · 2,223 retained releases</p>
+        <h1 class="display-1">Effect Universe topology experiments</h1>
+        <p class="lede">Three prototypes and a release comparison explore what the same dependency data can tell us about review priority, compatibility, and adoption.</p>
+        <p class="source-line"><a href="./dependency-atlas.html">Open the dependency atlas</a><a href="https://github.com/jpowersdev/effect-universe/issues/2">Read the Issue #2 rubric</a></p>
+      </header>
+      <section aria-labelledby="priority-title">
+        <h2 id="priority-title" class="heading-1">What to build next</h2>
+        <nav class="study-order" aria-label="Suggested exploration order">
+  <article><h3><a href="#routes">Release-path inspector</a></h3><p>Build first. A path with versioned declarations can feed the compatibility evidence field directly.</p></article>
+  <article><h3><a href="#roles">Shared consumer matrix</a></h3><p>Build next. Repository and same-release counts help review adoption and find integrations.</p></article>
+  <article><h3><a href="#resilience">Dependency bottlenecks</a></h3><p>Add as a focused diagnostic. Show alternative paths and sensitivity to optional edges around a selected package.</p></article>
+  <article><h3><a href="#release-lens">Release scope comparison</a></h3><p>Add to the link inspector. A manifest comparison shows which release contributes a package pair and how its ranges change.</p></article>
+</nav>
+      </section>
+      
+    <section class="research-section" id="routes" aria-labelledby="routes-title">
+      <h2 id="routes-title" class="heading-1">Release paths and direction</h2>
+      
+  <p>A directed view asks which package declares which requirement. Condensing mutually reachable packages produces a directed acyclic graph. Its transitive reduction can simplify navigation while a manifest inspector preserves each direct declaration.</p>
+  <ul>
+    <li>The indexed package union has 1,991 directed pairs and only two strongly connected groups with more than one package. Collapsing those groups leaves 1,971 arcs. A transitive reduction keeps 1,238 arcs and preserves reachability.</li>
+    <li>There are 3,523 distinct directed two-hop package triples. Of those, 2,443 have a retained range match for each hop when checked independently. For 2,375, the same retained intermediate release supports both hops.</li>
+    <li><code>@alchemy-unifi/network@0.1.1</code> can match retained <code>alchemy@2.0.0-beta.88</code>. The edge onward to <code>@alchemy.run/cloudflare-runtime</code> comes from retained Alchemy beta.72. The two edges are useful evidence on their own, and the path inspector surfaces the mismatch.</li>
+  </ul>
+  <p><strong>Visual.</strong> Use a short path diagram with one lane per retained version. Label each hop with its dependency type, declared range, and the release that supplies it. In Issue #2, pass those facts as declared compatibility evidence. A range check covers a candidate in the retained snapshot, and tests or a lockfile can support stronger claims.</p>
+
+      <p class="source-line"><a href="https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/src/Paths.ts">graph-goodies paths</a><a href="https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/src/Structure.ts">graph-goodies transitive reduction</a><a href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.components.condensation.html">Graph condensation</a><a href="https://registry.npmjs.org/%40alchemy-unifi%2Fnetwork/0.1.1">Consumer manifest</a><a href="https://registry.npmjs.org/alchemy/2.0.0-beta.72">Alchemy beta.72 manifest</a><a href="https://registry.npmjs.org/alchemy/2.0.0-beta.88">Alchemy beta.88 manifest</a></p>
+      <details class="prototype"><summary>Open release-path prototype</summary><iframe class="prototype-frame" title="release-path" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+  &lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot; /&gt;
+  &lt;title&gt;Dependency path evidence&lt;/title&gt;
+  &lt;script&gt;
+    try {
+      const savedTheme = localStorage.getItem(&#x27;report-theme&#x27;);
+      if (savedTheme === &#x27;light&#x27; || savedTheme === &#x27;dark&#x27;) {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    } catch {}
+  &lt;/script&gt;
+  &lt;style&gt;
+    :root {
+      color-scheme: light dark;
+      --color-paper: light-dark(oklch(0.985 0.002 255), oklch(0.19 0.006 255));
+      --color-surface: light-dark(oklch(0.998 0.001 255), oklch(0.235 0.006 255));
+      --color-note: light-dark(oklch(0.955 0.006 255), oklch(0.285 0.008 255));
+      --color-ink: light-dark(oklch(0.25 0.008 255), oklch(0.93 0.005 255));
+      --color-muted: light-dark(oklch(0.48 0.012 255), oklch(0.70 0.010 255));
+      --color-rule: light-dark(oklch(0.86 0.007 255), oklch(0.37 0.009 255));
+      --color-rule-strong: light-dark(oklch(0.68 0.011 255), oklch(0.55 0.010 255));
+      --color-edge: light-dark(#526273, #a8b4c1);
+      --color-link: light-dark(oklch(0.43 0.100 250), oklch(0.75 0.085 250));
+      --color-info: light-dark(oklch(0.43 0.145 250), oklch(0.79 0.115 250));
+      --color-info-surface: light-dark(oklch(0.95 0.030 250), oklch(0.27 0.035 250));
+      --color-success: light-dark(oklch(0.40 0.135 151), oklch(0.80 0.125 151));
+      --color-success-surface: light-dark(oklch(0.95 0.035 151), oklch(0.27 0.035 151));
+      --color-warning: light-dark(oklch(0.43 0.130 65), oklch(0.84 0.125 75));
+      --color-warning-surface: light-dark(oklch(0.96 0.045 80), oklch(0.29 0.040 70));
+      --color-danger: light-dark(oklch(0.43 0.165 28), oklch(0.80 0.145 28));
+      --color-danger-surface: light-dark(oklch(0.95 0.035 28), oklch(0.28 0.045 28));
+      --color-data-1: light-dark(oklch(0.50 0.185 300), oklch(0.76 0.155 300));
+      --color-data-2: light-dark(oklch(0.48 0.150 230), oklch(0.78 0.130 230));
+      --color-data-3: light-dark(oklch(0.45 0.125 175), oklch(0.77 0.125 175));
+      --color-data-4: light-dark(oklch(0.48 0.175 345), oklch(0.78 0.145 345));
+      --color-data-5: light-dark(oklch(0.50 0.160 45), oklch(0.81 0.145 55));
+      --color-data-6: light-dark(oklch(0.45 0.155 265), oklch(0.76 0.135 265));
+      --color-code: light-dark(oklch(0.22 0.009 255), oklch(0.14 0.006 255));
+      --color-code-ink: oklch(0.94 0.004 255);
+      --color-syntax-comment: oklch(0.72 0.018 255);
+      --color-syntax-keyword: oklch(0.78 0.145 300);
+      --color-syntax-string: oklch(0.80 0.125 151);
+      --color-syntax-number: oklch(0.84 0.125 75);
+      --color-syntax-type: oklch(0.80 0.105 220);
+      --color-syntax-function: oklch(0.79 0.115 250);
+      --color-print-paper: #fff;
+      --color-print-ink: #111;
+      --color-print-muted: #333;
+
+      --surface-page: var(--color-paper);
+      --surface-raised: var(--color-surface);
+      --surface-note: var(--color-note);
+      --surface-code: var(--color-code);
+      --text-primary: var(--color-ink);
+      --text-secondary: var(--color-muted);
+      --text-link: var(--color-link);
+      --text-code: var(--color-code-ink);
+      --border-subtle: var(--color-rule);
+      --border-strong: var(--color-rule-strong);
+      --surface-info: var(--color-info-surface);
+      --surface-success: var(--color-success-surface);
+      --surface-warning: var(--color-warning-surface);
+      --surface-danger: var(--color-danger-surface);
+      --state-info: var(--color-info);
+      --state-success: var(--color-success);
+      --state-warning: var(--color-warning);
+      --state-danger: var(--color-danger);
+      --state-inferred: var(--state-info);
+      --state-verified: var(--state-success);
+      --state-open: var(--state-warning);
+      --state-risk: var(--state-danger);
+
+      --font-reading: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+      --font-technical: ui-monospace, &quot;SFMono-Regular&quot;, Consolas, &quot;Liberation Mono&quot;, monospace;
+      --text-display-1: clamp(2.25rem, 5vw, 3rem);
+      --text-display-2: clamp(1.8rem, 4vw, 2.25rem);
+      --text-heading-1: clamp(1.4rem, 3vw, 1.65rem);
+      --text-heading-2: 1.2rem;
+      --text-heading-3: 1rem;
+      --text-body-1: 1rem;
+      --text-body-2: 0.875rem;
+      --text-label-1: 0.75rem;
+      --leading-tight: 1.25;
+      --leading-body: 1.65;
+      --measure: 50rem;
+      --measure-wide: 72rem;
+      --radius-sm: 0.375rem;
+      --radius-md: 0.625rem;
+      --space-1: 0.375rem;
+      --space-2: 0.75rem;
+      --space-3: 1.25rem;
+      --space-4: 2rem;
+      --space-5: 3rem;
+      --space-6: 4.5rem;
+
+      /* Component roles. Extend these before adding component CSS. */
+      --panel-surface: var(--surface-raised);
+      --panel-border: var(--border-subtle);
+      --diagram-edge: var(--color-edge);
+      --diagram-node: var(--surface-raised);
+      --diagram-text: var(--text-primary);
+      --panel-radius: var(--radius-md);
+      --control-surface: var(--surface-raised);
+      --control-surface-hover: var(--surface-note);
+      --control-border: var(--color-edge);
+      --control-accent: var(--text-link);
+      --control-invalid: var(--state-danger);
+      --inline-code-surface: var(--surface-note);
+      --inline-code-border: var(--border-subtle);
+      --inline-code-text: var(--text-primary);
+      --syntax-comment: var(--color-syntax-comment);
+      --syntax-keyword: var(--color-syntax-keyword);
+      --syntax-string: var(--color-syntax-string);
+      --syntax-number: var(--color-syntax-number);
+      --syntax-type: var(--color-syntax-type);
+      --syntax-function: var(--color-syntax-function);
+      --focus-ring: var(--text-link);
+      --focus-ring-width: 0.1875rem;
+      --focus-ring-offset: 0.1875rem;
+    }
+
+    html[data-theme=&quot;light&quot;] { color-scheme: light; }
+    html[data-theme=&quot;dark&quot;] { color-scheme: dark; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; background: var(--surface-page); color: var(--text-primary); font: var(--text-body-1)/var(--leading-body) var(--font-reading); overflow-wrap: break-word; }
+    main { inline-size: min(calc(100% - 2rem), var(--measure)); margin-inline: auto; padding-block: var(--space-5) var(--space-6); }
+    main.wide { inline-size: min(calc(100% - 2rem), var(--measure-wide)); }
+    :is(header, section, nav, footer, figure, details, article, aside) { min-inline-size: 0; }
+    main &gt; section { margin-block-start: var(--space-6); }
+    :is(h1, h2, h3, h4, h5, h6) { margin: 0; font: inherit; text-wrap: balance; }
+    .display-1, .display-2, .heading-1, .heading-2, .heading-3 { font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; }
+    .display-1 { font-size: var(--text-display-1); letter-spacing: -0.04em; }
+    .display-2 { font-size: var(--text-display-2); letter-spacing: -0.035em; }
+    .heading-1 { font-size: var(--text-heading-1); letter-spacing: -0.025em; }
+    .heading-2 { font-size: var(--text-heading-2); letter-spacing: -0.012em; }
+    .heading-3 { font-size: var(--text-heading-3); }
+    .body-1 { font-size: var(--text-body-1); line-height: var(--leading-body); }
+    .body-2 { font-size: var(--text-body-2); line-height: 1.55; }
+    .label-1 { font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .code-1 { font: var(--text-body-2)/1.55 var(--font-technical); }
+    section &gt; :is(h3, h4, h5, h6):not(:first-child) { margin-block-start: var(--space-4); }
+    :is(h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
+    :is(p, ul, ol, dl, table, blockquote, pre) { margin-block: var(--space-3) 0; }
+    :is(ul, ol) { padding-inline-start: 1.35rem; }
+    li + li { margin-top: var(--space-1); }
+    li &gt; :is(ul, ol) { margin-block: var(--space-1) 0; }
+    dt { margin-top: var(--space-3); font-weight: 700; }
+    dd { margin: var(--space-1) 0 0; }
+    a { color: var(--text-link); text-decoration-thickness: from-font; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 0.13em; }
+    hr { margin-block: var(--space-5); border: 0; border-block-start: 1px solid var(--border-subtle); }
+    code, kbd, samp, .mono { font-family: var(--font-technical); }
+    :not(pre) &gt; code { padding: 0.12em 0.35em; border: 1px solid var(--inline-code-border); border-radius: var(--radius-sm); background: var(--inline-code-surface); color: var(--inline-code-text); font-size: 0.92em; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    pre { overflow: auto; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-code); color: var(--text-code); white-space: pre; tab-size: 2; }
+    pre code { font-size: var(--text-body-2); }
+    pre.mermaid { display: flex; justify-content: center; background: var(--surface-raised); color: var(--text-primary); white-space: pre-wrap; }
+    pre.mermaid svg { max-inline-size: 100%; block-size: auto; }
+    .hljs-comment, .hljs-quote { color: var(--syntax-comment); font-style: italic; }
+    .hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--syntax-keyword); }
+    .hljs-string, .hljs-regexp, .hljs-template-tag, .hljs-template-variable { color: var(--syntax-string); }
+    .hljs-number, .hljs-symbol, .hljs-bullet { color: var(--syntax-number); }
+    .hljs-type, .hljs-built_in, .hljs-title.class_, .hljs-variable.language_ { color: var(--syntax-type); }
+    .hljs-title.function_, .hljs-property, .hljs-attr { color: var(--syntax-function); }
+    .hljs-meta, .hljs-params { color: var(--text-code); }
+    blockquote { margin-inline: 0; padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--border-strong); color: var(--text-secondary); }
+    table { inline-size: 100%; border-collapse: collapse; font-size: var(--text-body-2); font-variant-numeric: tabular-nums; }
+    caption, figcaption { color: var(--text-secondary); font-size: var(--text-body-2); text-align: left; }
+    caption { margin-bottom: var(--space-2); }
+    th, td { padding: var(--space-2); border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+    th { font-weight: 700; }
+    figure { margin: var(--space-4) 0 0; }
+    figure &gt; img, figure &gt; svg { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; }
+    figure &gt; figcaption { margin-top: var(--space-2); }
+    img { display: block; max-inline-size: 100%; block-size: auto; }
+    :root { accent-color: var(--control-accent); caret-color: var(--control-accent); }
+    :where(button, input, select, textarea) { font: inherit; }
+    :where(input:not([type=&quot;checkbox&quot;]):not([type=&quot;radio&quot;]):not([type=&quot;range&quot;]):not([type=&quot;file&quot;]):not([type=&quot;button&quot;]):not([type=&quot;submit&quot;]):not([type=&quot;reset&quot;]):not([type=&quot;color&quot;]), select, textarea) { inline-size: min(100%, 32rem); min-block-size: 2.75rem; padding: 0.55rem 0.7rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--control-surface); color: var(--text-primary); }
+    textarea { min-block-size: 7rem; resize: vertical; }
+    ::placeholder { color: var(--text-secondary); opacity: 1; }
+    fieldset { margin: var(--space-3) 0 0; padding: var(--space-3); border: 1px solid var(--panel-border); border-radius: var(--panel-radius); }
+    legend, label { font-weight: 650; }
+    :where(input, select, textarea)[aria-invalid=&quot;true&quot;] { border-color: var(--control-invalid); }
+    :where(button, input, select, textarea):disabled { cursor: not-allowed; opacity: 0.58; }
+    :where(input[type=&quot;checkbox&quot;], input[type=&quot;radio&quot;]) { inline-size: 1.125rem; block-size: 1.125rem; vertical-align: -0.15em; }
+    :where(input[type=&quot;range&quot;], progress, meter) { inline-size: min(100%, 22rem); accent-color: var(--control-accent); }
+    button { min-block-size: 2.75rem; padding: 0.45rem 0.75rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--control-surface); color: var(--text-primary); font: inherit; cursor: pointer; touch-action: manipulation; }
+    button:not(:disabled):hover { background: var(--control-surface-hover); }
+    :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+    :target { scroll-margin-block-start: var(--space-4); }
+    .skip-link { position: fixed; z-index: 10; inset-block-start: var(--space-2); inset-inline-start: var(--space-2); transform: translateY(-200%); padding: var(--space-2); border-radius: var(--radius-sm); background: var(--panel-surface); }
+    .skip-link:focus { transform: none; }
+    .report-header { padding-bottom: var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+    .eyebrow, .meta, .state { font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .eyebrow, .meta { color: var(--text-secondary); }
+    .lede { max-inline-size: 46rem; margin-top: var(--space-3); color: var(--text-secondary); font-size: 1.08rem; }
+    .report-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); }
+    .orientation { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
+    section &gt; .orientation { margin-top: var(--space-3); }
+    .summary-card { padding: var(--space-3); border: 1px solid var(--panel-border); border-radius: var(--panel-radius); background: var(--panel-surface); }
+    .summary-card.info { border-color: var(--state-info); background: var(--surface-info); }
+    .summary-card.success { border-color: var(--state-success); background: var(--surface-success); }
+    .summary-card.warning { border-color: var(--state-warning); background: var(--surface-warning); }
+    .summary-card.error { border-color: var(--state-danger); background: var(--surface-danger); }
+    .summary-card &gt; b { display: block; margin-bottom: var(--space-1); font: 650 var(--text-body-2)/1.4 var(--font-reading); }
+    .toc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); padding-block: var(--space-2); border-bottom: 1px solid var(--border-subtle); font: var(--text-label-1)/1.5 var(--font-technical); }
+    .toc strong { color: var(--text-primary); }
+    .toc a { display: inline-flex; align-items: center; min-block-size: 2rem; color: var(--text-secondary); text-decoration: none; }
+    .toc a:hover { color: var(--text-link); text-decoration: underline; }
+    :is(.callout, .figure, details) { border: 1px solid var(--panel-border); border-radius: var(--panel-radius); background: var(--panel-surface); }
+    .callout { margin-top: var(--space-3); padding: var(--space-3); border-inline-start: 3px solid var(--border-strong); }
+    .callout.verified { border-inline-start-color: var(--state-verified); background: var(--surface-success); }
+    .callout.inferred { border-inline-start-color: var(--state-inferred); background: var(--surface-info); }
+    .callout.open { border-inline-start-color: var(--state-open); background: var(--surface-warning); }
+    .callout.risk { border-inline-start-color: var(--state-risk); background: var(--surface-danger); }
+    .callout &gt; :last-child, details &gt; :last-child { margin-bottom: 0; }
+    .state.verified { color: var(--state-verified); }
+    .state.inferred { color: var(--state-inferred); }
+    .state.open { color: var(--state-open); }
+    .state.risk { color: var(--state-risk); }
+    .figure { padding: var(--space-3); }
+    details { margin-top: var(--space-3); padding: var(--space-2) var(--space-3); }
+    summary { padding-block: var(--space-1); font-weight: 700; cursor: pointer; touch-action: manipulation; }
+    .source-ref { display: inline-block; margin-top: var(--space-2); padding: 0.18rem 0.35rem; border-radius: var(--radius-sm); background: var(--surface-note); font: var(--text-label-1)/1.45 var(--font-technical); }
+    .report-footer { inline-size: min(calc(100% - 2rem), var(--measure)); margin: 0 auto; padding-block: var(--space-3); border-block-start: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--text-body-2); }
+    .theme-toggle[hidden] { display: none; }
+    .theme-toggle { position: fixed; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); font-size: var(--text-body-2); }
+    .table-scroll { max-inline-size: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+    .data-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding: 0; list-style: none; }
+    .data-key li { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0; }
+    .data-swatch { inline-size: 1rem; block-size: 1rem; border: 1px solid var(--border-strong); border-radius: 0.2rem; background: var(--data-color); }
+    .data-swatch[data-color=&quot;1&quot;] { --data-color: var(--color-data-1); }
+    .data-swatch[data-color=&quot;2&quot;] { --data-color: var(--color-data-2); }
+    .data-swatch[data-color=&quot;3&quot;] { --data-color: var(--color-data-3); }
+    .data-swatch[data-color=&quot;4&quot;] { --data-color: var(--color-data-4); }
+    .data-swatch[data-color=&quot;5&quot;] { --data-color: var(--color-data-5); }
+    .data-swatch[data-color=&quot;6&quot;] { --data-color: var(--color-data-6); }
+
+    @media (max-width: 40rem) {
+      :root { --space-5: 2.25rem; --space-6: 3.25rem; }
+      main { inline-size: min(calc(100% - 1.25rem), var(--measure)); }
+      .theme-toggle { position: static; float: right; margin: var(--space-2); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-contrast: more) {
+      :root { --text-secondary: var(--text-primary); --border-subtle: var(--border-strong); }
+      a { text-decoration-thickness: 0.12em; }
+    }
+    @media (forced-colors: active) {
+      :root {
+        --diagram-edge: CanvasText;
+        --diagram-node: Canvas;
+        --diagram-text: CanvasText;
+        --focus-ring: Highlight;
+        --state-verified: CanvasText;
+        --state-inferred: CanvasText;
+        --state-open: CanvasText;
+        --state-risk: CanvasText;
+      }
+      :is(.callout, .summary-card, .figure, details) { border-color: CanvasText; }
+      :is(button, a, summary):focus-visible { outline-color: Highlight; }
+    }
+    @media print {
+      html, html[data-theme=&quot;dark&quot;], html[data-theme=&quot;light&quot;] { color-scheme: light; --surface-page: var(--color-print-paper); --surface-raised: var(--color-print-paper); --text-primary: var(--color-print-ink); --text-secondary: var(--color-print-muted); }
+      body { background: var(--surface-page); color: var(--text-primary); }
+      main, main.wide, .report-footer { inline-size: 100%; max-inline-size: none; padding: 0; }
+      .skip-link, .theme-toggle, .screen-only { display: none !important; }
+      a { color: inherit; }
+      pre, pre.mermaid { background: var(--color-print-paper); color: var(--color-print-ink); }
+      [class^=&quot;hljs-&quot;], [class*=&quot; hljs-&quot;] { color: inherit; }
+      thead { display: table-header-group; }
+      tr, figcaption { break-inside: avoid; }
+      h1, h2, h3 { break-after: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+      .table-scroll { overflow: visible; }
+      details::details-content { content-visibility: visible; }
+    }
+  &lt;/style&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;
+&lt;style&gt;
+:root { --measure: 59rem; }
+main { padding-block: 1rem 1.7rem; }
+header, section { margin-block-end: 1.6rem; }
+h1.display-1 { font-size: clamp(1.55rem, 4vw, 2.1rem); margin-block: 0 .25rem; }
+h2.heading-1 { font-size: 1.2rem; line-height: 1.3; margin-block-end: .4rem; }
+p { margin-block: .55rem; }
+label { display:grid; gap: .3rem; font-size:.82rem; font-weight:650; min-width:0; }
+select { width:100%; min-width:0; border:1px solid var(--border-strong); border-radius:var(--radius-sm); padding:.55rem .5rem; color:var(--text-primary); background:var(--surface-raised); font:inherit; }
+.filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:.65rem; }
+.scope-label { color:var(--text-secondary); font-size:.8rem; }
+.diagram { background:var(--surface-raised); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding: .8rem; margin-block-start: .8rem; }
+.route { display:flex; align-items:stretch; gap:.3rem; }
+.node, .hop { min-width:0; overflow-wrap:anywhere; flex:1 1 9rem; }
+.node { display:flex; flex-direction:column; justify-content:center; padding:.6rem .45rem; border-radius:var(--radius-sm); color:var(--state-info); background:var(--surface-info); }
+.node .package { font-weight:700; font-size:.86rem; line-height:1.3; }
+.version, .range { font-family:var(--font-technical); font-size:.78rem; }
+.version { margin-block-start:.22rem; }
+.node.candidate { color:var(--state-warning); background:var(--surface-warning); }
+.hop { display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:.72rem; flex: .65 1 6rem; }
+.hop a { text-decoration:underline; }
+.hop i { font:700 1.5rem/1.1 var(--font-reading); color:var(--text-secondary); }
+.gap { border-block-start:1px dashed var(--border-strong); border-block-end:1px dashed var(--border-strong); padding:.28rem .55rem; color:var(--state-warning); margin:.55rem 0; font-size:.8rem; font-weight:650; }
+.result { font-size:.88rem; margin-block-start:.6rem; }
+mark { background:var(--surface-note); color:var(--text-primary); padding:.15rem .35rem; border-radius:var(--radius-sm); }
+.funnel { display:grid; gap:.45rem; }
+.funnel div { display:grid; gap:.18rem; }
+.funnel p { display:flex; justify-content:space-between; gap:.5rem; margin:0; font-size:.85rem; }
+.track { height:.42rem; border-radius:1rem; background:var(--surface-note); overflow:hidden; }
+.track i { display:block; width:var(--share); height:100%; border-radius:1rem; background:var(--color-data-6); }
+@media (max-width:560px){
+  .filters { grid-template-columns:minmax(0,1fr); }
+  select { min-height:2.75rem; font-size:.9rem; }
+  .route { flex-direction:column; }
+  .node,.hop { flex:0 1 auto; }
+  .hop { flex-direction:row; align-items:center; text-align:start; gap:.34rem; margin-inline-start:.55rem; }
+  .hop i { transform:rotate(90deg); margin-inline-end:.13rem; }
+}
+@media print {
+  .filters, #graphic { display:none; }
+  #print-help { display:block; }
+}
+@media screen { #print-help { display:none; } }
+&lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+ &lt;main&gt;
+  &lt;header&gt;
+   &lt;h1 class=&quot;display-1&quot;&gt;Dependency path evidence&lt;/h1&gt;
+   &lt;p class=&quot;scope-label&quot;&gt;&lt;time datetime=&quot;2026-12-18T06:00:45.317Z&quot;&gt;18 Dec 2026&lt;/time&gt; · indexed npm snapshot&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;section aria-labelledby=&quot;route-title&quot;&gt;
+   &lt;h2 id=&quot;route-title&quot; class=&quot;heading-1&quot;&gt;Inspect a route&lt;/h2&gt;
+   &lt;div class=&quot;filters&quot;&gt;
+    &lt;label&gt;Example&lt;select id=&quot;example&quot;&gt;&lt;option value=&quot;mismatched&quot;&gt;Alchemy · releases disagree&lt;/option&gt;&lt;option value=&quot;foldkit&quot;&gt;Foldkit · optional peer range&lt;/option&gt;&lt;option value=&quot;natsStable&quot;&gt;NATS · stable release&lt;/option&gt;&lt;option value=&quot;natsBeta&quot;&gt;NATS · beta release&lt;/option&gt;&lt;option value=&quot;domainAlchemy&quot;&gt;Alchemy · matching Effect route&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+    &lt;label&gt;Edges&lt;select id=&quot;projection&quot;&gt;&lt;option value=&quot;exact&quot;&gt;Release witnesses&lt;/option&gt;&lt;option value=&quot;union&quot;&gt;Package declarations&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+   &lt;/div&gt;
+   &lt;div id=&quot;graphic&quot; class=&quot;diagram&quot; aria-live=&quot;polite&quot; aria-label=&quot;Dependency route&quot;&gt;
+    &lt;p&gt;Alchemy’s release path breaks at the middle package. The consumer matches Alchemy beta.88, and the Cloudflare Runtime declaration belongs to beta.72.&lt;/p&gt;
+   &lt;/div&gt;
+   &lt;p id=&quot;print-help&quot;&gt;Alchemy’s route through beta.88 and beta.72 breaks at the middle package. The Foldkit optional-peer route similarly has no retained target version matching its range.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section aria-labelledby=&quot;coverage-title&quot;&gt;
+   &lt;h2 id=&quot;coverage-title&quot; class=&quot;heading-1&quot;&gt;Which two-hop routes compose?&lt;/h2&gt;
+   &lt;div class=&quot;funnel&quot; role=&quot;list&quot;&gt;
+    &lt;div role=&quot;listitem&quot;&gt;&lt;p&gt;&lt;span&gt;Two-hop package triples&lt;/span&gt;&lt;strong&gt;3,523&lt;/strong&gt;&lt;/p&gt;&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style=&quot;--share:100.00%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div role=&quot;listitem&quot;&gt;&lt;p&gt;&lt;span&gt;Every hop matches independently&lt;/span&gt;&lt;strong&gt;2,443&lt;/strong&gt;&lt;/p&gt;&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style=&quot;--share:69.34%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;&lt;div role=&quot;listitem&quot;&gt;&lt;p&gt;&lt;span&gt;One consistent release path&lt;/span&gt;&lt;strong&gt;2,375&lt;/strong&gt;&lt;/p&gt;&lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;i style=&quot;--share:67.41%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+   &lt;/div&gt;
+   &lt;p class=&quot;scope-label&quot;&gt;Counts include runtime, peers and optional declarations between distinct indexed packages. A witness identifies compatible retained versions along one route. A lockfile or test run establishes installation or tested support.&lt;/p&gt;
+  &lt;/section&gt;
+ &lt;/main&gt;
+ &lt;script type=&quot;application/json&quot; id=&quot;data&quot;&gt;{&quot;mismatched&quot;:{&quot;union&quot;:[&quot;@alchemy-unifi/network&quot;,&quot;alchemy&quot;,&quot;@alchemy.run/cloudflare-runtime&quot;],&quot;segments&quot;:[[{&quot;from&quot;:&quot;@alchemy-unifi/network&quot;,&quot;version&quot;:&quot;0.1.1&quot;,&quot;to&quot;:&quot;alchemy&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.84&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy-unifi%2Fnetwork/0.1.1&quot;,&quot;matchingRetained&quot;:[&quot;2.0.0-beta.88&quot;],&quot;targetVersion&quot;:&quot;2.0.0-beta.88&quot;}],[{&quot;from&quot;:&quot;alchemy&quot;,&quot;version&quot;:&quot;2.0.0-beta.72&quot;,&quot;to&quot;:&quot;@alchemy.run/cloudflare-runtime&quot;,&quot;kind&quot;:&quot;Runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.72&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy/2.0.0-beta.72&quot;,&quot;matchingRetained&quot;:[&quot;2.0.0-beta.72&quot;],&quot;targetVersion&quot;:&quot;2.0.0-beta.72&quot;}]],&quot;unionText&quot;:&quot;The package graph has both arrows as declared by retained releases.&quot;,&quot;exactText&quot;:&quot;The first hop accepts the retained Alchemy beta.88. The second hop comes from beta.72. The middle release has to be the same for the two hops to compose.&quot;,&quot;status&quot;:&quot;No matching path in the snapshot&quot;},&quot;foldkit&quot;:{&quot;union&quot;:[&quot;@alchemy.run/domain&quot;,&quot;foldkit&quot;],&quot;segments&quot;:[[{&quot;from&quot;:&quot;@alchemy.run/domain&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;to&quot;:&quot;foldkit&quot;,&quot;kind&quot;:&quot;Optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Fdomain/2.0.0-beta.88&quot;,&quot;candidates&quot;:[&quot;0.171.1&quot;],&quot;matching&quot;:[],&quot;targetVersion&quot;:&quot;0.171.1&quot;,&quot;candidate&quot;:true}]],&quot;unionText&quot;:&quot;The manifest declares Foldkit as an optional peer.&quot;,&quot;exactText&quot;:&quot;The optional peer range ^0.170.0 ends before 0.171.0. The snapshot retains Foldkit 0.171.1, which is outside the range.&quot;,&quot;status&quot;:&quot;No matching target in the snapshot&quot;},&quot;natsStable&quot;:{&quot;union&quot;:[&quot;@effect-messaging/nats&quot;,&quot;@effect-messaging/core&quot;,&quot;effect&quot;],&quot;segments&quot;:[[{&quot;from&quot;:&quot;@effect-messaging/nats&quot;,&quot;version&quot;:&quot;0.7.6&quot;,&quot;to&quot;:&quot;@effect-messaging/core&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;^0.2.43&quot;,&quot;targetVersion&quot;:&quot;0.2.43&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-messaging%2Fnats/0.7.6&quot;},{&quot;from&quot;:&quot;@effect-messaging/core&quot;,&quot;version&quot;:&quot;0.2.43&quot;,&quot;to&quot;:&quot;effect&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;^3.19.19&quot;,&quot;targetVersion&quot;:&quot;3.22.6&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-messaging%2Fcore/0.2.43&quot;}]],&quot;unionText&quot;:&quot;The same pair of directed edges appears in both the stable and beta package-level views.&quot;,&quot;exactText&quot;:&quot;The stable NATS release matches the retained stable Core release. Both declare Effect ^3.19.19, which admits the probe 3.22.6.&quot;,&quot;status&quot;:&quot;Matching release path&quot;},&quot;natsBeta&quot;:{&quot;union&quot;:[&quot;@effect-messaging/nats&quot;,&quot;@effect-messaging/core&quot;,&quot;effect&quot;],&quot;segments&quot;:[[{&quot;from&quot;:&quot;@effect-messaging/nats&quot;,&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;to&quot;:&quot;@effect-messaging/core&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;^1.0.0-beta.1&quot;,&quot;targetVersion&quot;:&quot;1.0.0-beta.1&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-messaging%2Fnats/1.0.0-beta.1&quot;},{&quot;from&quot;:&quot;@effect-messaging/core&quot;,&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;to&quot;:&quot;effect&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;^4.0.2&quot;,&quot;targetVersion&quot;:&quot;4.2.1&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-messaging%2Fcore/1.0.0-beta.1&quot;}]],&quot;unionText&quot;:&quot;The same pair of directed edges appears in both the stable and beta package-level views.&quot;,&quot;exactText&quot;:&quot;The beta NATS release matches the retained beta Core release. Both declare Effect ^4.0.2, which admits the probe 4.2.1.&quot;,&quot;status&quot;:&quot;Matching release path&quot;},&quot;domainAlchemy&quot;:{&quot;union&quot;:[&quot;@alchemy.run/domain&quot;,&quot;alchemy&quot;,&quot;effect&quot;],&quot;segments&quot;:[[{&quot;from&quot;:&quot;@alchemy.run/domain&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;to&quot;:&quot;alchemy&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;targetVersion&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Fdomain/2.0.0-beta.88&quot;},{&quot;from&quot;:&quot;alchemy&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;to&quot;:&quot;effect&quot;,&quot;kind&quot;:&quot;Peer&quot;,&quot;range&quot;:&quot;~4.2.0&quot;,&quot;targetVersion&quot;:&quot;4.2.1&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy/2.0.0-beta.88&quot;}]],&quot;unionText&quot;:&quot;Domain\u2019s Alchemy peer exposes a route to Effect in the package graph.&quot;,&quot;exactText&quot;:&quot;The domain peer matches Alchemy beta.88 exactly, a release whose Effect peer range admits 4.2.1. Domain directly declares the same Effect range.&quot;,&quot;status&quot;:&quot;Matching release path&quot;}}&lt;/script&gt;
+ &lt;script&gt;
+ const data=JSON.parse(document.querySelector(&#x27;#data&#x27;).textContent);
+ const example=document.querySelector(&#x27;#example&#x27;), projection=document.querySelector(&#x27;#projection&#x27;);
+ const diagram=document.querySelector(&#x27;#graphic&#x27;);
+ function el(tag, text, kind) {
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  if(kind) node.className=kind;
+  return node;
+ }
+ function card(name, version, candidate=false) {
+  const result=el(&#x27;div&#x27;,null,candidate?&#x27;node candidate&#x27;:&#x27;node&#x27;);
+  result.append(el(&#x27;span&#x27;,name,&#x27;package&#x27;));
+  if (version) result.append(el(&#x27;span&#x27;, candidate?version+&#x27; · outside range&#x27;:version,&#x27;version&#x27;));
+  return result;
+ }
+ function arrow(edge) {
+  const block=el(&#x27;div&#x27;,null,&#x27;hop&#x27;), mark=el(&#x27;i&#x27;,&#x27;→&#x27;);
+  mark.setAttribute(&#x27;aria-hidden&#x27;,&#x27;true&#x27;);
+  block.append(mark);
+  if (edge) {
+   const source=el(&#x27;a&#x27;,edge.kind.toLowerCase()+&#x27; &#x27;+edge.range,&#x27;range&#x27;);
+   source.href=edge.url; source.target=&#x27;_blank&#x27;; source.rel=&#x27;noopener&#x27;;
+   source.setAttribute(&#x27;aria-label&#x27;,source.textContent+&#x27; in &#x27;+edge.from+&#x27; &#x27;+edge.version+&#x27; registry manifest&#x27;);
+   block.append(source);
+  }
+  return block;
+ }
+ function render() {
+  const item=data[example.value];
+  const union=projection.value===&#x27;union&#x27;;
+  const content=[];
+  if (union) {
+   const row=el(&#x27;div&#x27;,null,&#x27;route&#x27;);
+   for (const [index,name] of item.union.entries()) {
+    if(index) row.append(arrow(null));
+    row.append(card(name));
+   }
+   content.push(row);
+  } else {
+   for (const [index,segment] of item.segments.entries()) {
+    if(index) content.push(el(&#x27;div&#x27;,&#x27;Path breaks here · different middle releases&#x27;,&#x27;gap&#x27;));
+    const row=el(&#x27;div&#x27;,null,&#x27;route&#x27;);
+    row.append(card(segment[0].from,segment[0].version));
+    for (const edge of segment) row.append(arrow(edge),card(edge.to,edge.targetVersion,edge.candidate));
+    content.push(row);
+   }
+  }
+  const result=el(&#x27;p&#x27;,null,&#x27;result&#x27;);
+  result.append(el(&#x27;mark&#x27;,union?&#x27;Package-level path&#x27;:item.status),&#x27; &#x27;,union?item.unionText:item.exactText);
+  diagram.replaceChildren(...content,result);
+ }
+ example.addEventListener(&#x27;change&#x27;,render);
+ projection.addEventListener(&#x27;change&#x27;,render);
+ render();
+ &lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const send = () =&gt; parent.postMessage({type:&quot;topology-height&quot;,height:document.body.scrollHeight},&quot;*&quot;);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  window.addEventListener(&quot;load&quot;, send, {once:true});
+})();
+&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></details>
+    </section>
+
+    <section class="research-section" id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title" class="heading-1">Shared consumer repositories</h2>
+      
+  <p>A bipartite view links each indexed target package to the consumer repositories that declare it. A two-hop score ranks packages that share those repositories and gives a more specific repository greater influence than one that declares many indexed targets.</p>
+  <ul>
+    <li>Foldkit has 40 declaring indexed packages and 11 distinct external repository witnesses. Alchemy has 100 declaring indexed packages and 52 distinct external repository witnesses. One repository, <code>doeixd/foldkit-plus</code>, accounts for 27 of Foldkit’s 40 declaring packages. Counting runtime and required peers reduces the external repository counts to 8 and 39.</li>
+    <li>Foldkit and Alchemy share three external repositories under all declarations and two under runtime plus required peers. Neither required-only witness declares both on the same retained package release. The one external same-release witness across all types is <code>@potion.run/pi-alchemy@0.0.1</code>, which declares both as optional peers.</li>
+    <li>Only <code>@wardic/foldkit</code> declares a range that admits the retained <code>foldkit@0.171.1</code>. The same-release Potion example declares <code>^0.170.0</code>, which excludes 0.171.1.</li>
+    <li>Both indexed consumers of <code>@effect-messaging/core</code> belong to its own repository. The matrix surfaces the project-local dependency structure alongside zero external repository witnesses in this snapshot.</li>
+  </ul>
+  <p><strong>Visual.</strong> Show targets as columns and consuming repositories as rows. Each cell opens the source package, release, and range. For Issue #2 this supplies adoption leads. Repository identity helps deduplicate related packages. Independent use still needs ownership or usage evidence.</p>
+
+      <p class="source-line"><a href="https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/src/LinkPrediction.ts">graph-goodies two-hop ranking</a><a href="https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1">Same-release optional peer example</a><a href="https://registry.npmjs.org/%40wardic%2Ffoldkit/1.4.3">Wardic Foldkit manifest</a></p>
+      <details class="prototype"><summary>Open consumer matrix prototype</summary><iframe class="prototype-frame" title="consumer matrix" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Repository co-use · Effect Universe&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    color-scheme: light dark;
+    --page: light-dark(#faf8f4,#191b20);
+    --surface: light-dark(#fffdfa,#21242b);
+    --text: light-dark(#25202d,#f2edf5);
+    --muted: light-dark(#655f6d,#c2b9ca);
+    --border: light-dark(#d7d1dc,#494351);
+    --accent: light-dark(#5840a2,#c7afff);
+    --bar: light-dark(#7560bd,#a58de9);
+    --rest: light-dark(#e9e1f0,#383141);
+    font: 15px/1.5 system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: clamp(.65rem,3vw,1.7rem); color: var(--text); background: var(--page); }
+  main { max-width: 54rem; margin: 0 auto; }
+  h1,h2,p { margin: 0; }
+  h1 { font-size: clamp(1.55rem,4.3vw,2.05rem); letter-spacing: -.035em; line-height: 1.1; }
+  h2 { font-size: 1.05rem; }
+  p { margin-block: .35rem; }
+  .subtle { color: var(--muted); }
+  .meta { color: var(--muted); font-size: .82rem; margin-block: .45rem .8rem; }
+  .controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; margin-top: 1rem; }
+  label { display: grid; min-width: 0; gap: .27rem; font-weight: 650; }
+  select,button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); }
+  select { min-width: 0; width: 100%; min-height: 2.75rem; border-radius: .32rem; padding: .2rem .43rem; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .profile { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin-block: .8rem; padding: .65rem; border: 1px solid var(--border); background: var(--surface); border-radius: .45rem; }
+  .profile strong { color: var(--accent); }
+  .profile span { font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; }
+  .profile span + span { flex-basis: 100%; }
+  .columns { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1rem; }
+  .columns &gt; * { min-width: 0; }
+  .columns h2 { margin-bottom: .25rem; }
+  .chart-list { list-style: none; margin-block: .4rem .8rem; padding: 0; }
+  .chart-list li { margin-bottom: .27rem; }
+  .choice { display: block; width: 100%; min-height: 2.85rem; text-align: start; border-radius: .3rem; padding: .3rem .45rem; cursor: pointer; }
+  .choice[aria-pressed=&quot;true&quot;] { outline: 1px solid var(--accent); border-color: var(--accent); }
+  .choice-row { display: flex; flex-wrap: wrap; gap: .15rem .45rem; justify-content: space-between; align-items: baseline; }
+  .choice-row strong { overflow-wrap: anywhere; font-size: .88rem; }
+  .choice-row span { white-space: nowrap; font-size: .77rem; color: var(--muted); }
+  .score-track { display: block; border-radius: 1rem; background: var(--rest); height: .2rem; margin-top: .25rem; }
+  .score-fill { display: block; border-radius: inherit; background: var(--bar); height: 100%; }
+  .small { font-size: .82rem; }
+  .detail { padding: .66rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--surface); }
+  .detail h2, .detail p, code, .proof a { overflow-wrap: anywhere; }
+  .proof { padding-inline-start: 1rem; margin: .35rem 0; }
+  .proof li { margin-block: .28rem; }
+  .proof strong { display: block; overflow-wrap: anywhere; }
+  a { color: var(--accent); }
+  summary { cursor: pointer; font-weight: 650; }
+  .proof-entry { border-block-start: 1px solid var(--border); padding-block-start: .35rem; }
+  .methods { margin-block-start: .8rem; font-size: .86rem; }
+  @media (max-width: 640px) { .columns { grid-template-columns: 1fr; gap: .2rem; } }
+  @media (max-width: 410px) { .controls { grid-template-columns: 1fr; } }
+  @media print { .controls,.chart-list,.meta { display: none; } }
+  @media (forced-colors: active) {
+    .score-track { border: 1px solid ButtonText; }
+    .score-fill { background: Highlight; forced-color-adjust: none; }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main id=&quot;co-use&quot;&gt;
+&lt;h1&gt;Which repositories declare both?&lt;/h1&gt;
+&lt;p class=&quot;meta&quot;&gt;Effect Universe · 18 December 2026 npm snapshot&lt;/p&gt;
+&lt;p class=&quot;subtle small&quot;&gt;A repository can declare the two packages in separate modules. Open the manifest evidence to see whether one retained release declares both.&lt;/p&gt;
+&lt;div class=&quot;controls&quot;&gt;
+  &lt;label for=&quot;focus&quot;&gt;Package
+    &lt;select id=&quot;focus&quot;&gt;&lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label for=&quot;scope&quot;&gt;Declarations
+    &lt;select id=&quot;scope&quot;&gt;
+      &lt;option value=&quot;all&quot;&gt;All dependency types&lt;/option&gt;
+      &lt;option value=&quot;required&quot;&gt;Runtime and required peers&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+&lt;/div&gt;
+&lt;div class=&quot;profile&quot; id=&quot;profile&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;strong&gt;Foldkit has 40 consuming packages and 11 other repositories.&lt;/strong&gt;
+&lt;/div&gt;
+&lt;div class=&quot;columns&quot;&gt;
+&lt;section aria-labelledby=&quot;rank-title&quot;&gt;
+  &lt;h2 id=&quot;rank-title&quot;&gt;Packages with shared repositories&lt;/h2&gt;
+  &lt;p class=&quot;subtle small&quot;&gt;Ranked by shared repositories, giving more weight to focused ones.&lt;/p&gt;
+  &lt;ul class=&quot;chart-list&quot; id=&quot;rank&quot; aria-label=&quot;Co-use candidates&quot;&gt;&lt;/ul&gt;
+&lt;/section&gt;
+&lt;section id=&quot;detail&quot; class=&quot;detail&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;h2&gt;Foldkit and Alchemy&lt;/h2&gt;
+  &lt;p&gt;Three other repositories declare both across retained releases. One declares both in the same release, as optional peers.&lt;/p&gt;
+&lt;/section&gt;
+&lt;/div&gt;
+&lt;details class=&quot;methods&quot;&gt;
+  &lt;summary&gt;How this is scored&lt;/summary&gt;
+  &lt;p&gt;Each shared repository contributes the inverse of the number of distinct indexed packages it references outside its own repository. Repo slugs come from the snapshot. Different slugs can have shared ownership, and package declarations record declared use.&lt;/p&gt;
+  &lt;p&gt;The graph covers indexed consumers and targets in retained releases. The package count includes known same-repository consumers and consumers with missing metadata. The shared-repository ranking excludes both. Range matches use npm semver rules for the atlas’s selected target version. They describe declared support.&lt;/p&gt;
+  &lt;p&gt;&lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/src/LinkPrediction.ts&quot;&gt;Graph Goodies implementation&lt;/a&gt; · &lt;a target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://github.com/jpowersdev/effect-universe/issues/2&quot;&gt;Issue #2 adoption evidence&lt;/a&gt;&lt;/p&gt;
+&lt;/details&gt;
+&lt;/main&gt;
+&lt;script id=&quot;dataset&quot; type=&quot;application/json&quot;&gt;{&quot;meta&quot;:{&quot;generatedAt&quot;:&quot;2026-12-18T06:00:45.317Z&quot;,&quot;retained&quot;:1908,&quot;releases&quot;:2223},&quot;focused&quot;:[&quot;foldkit&quot;,&quot;alchemy&quot;,&quot;@effect-messaging/core&quot;,&quot;@effect-messaging/nats&quot;,&quot;@confect/core&quot;,&quot;@confect/react&quot;,&quot;@effect-aws/client-s3&quot;,&quot;@effect-aws/client-sqs&quot;],&quot;all&quot;:{&quot;graph&quot;:{&quot;repos&quot;:135,&quot;targets&quot;:122},&quot;info&quot;:{&quot;foldkit&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;doeixd/foldkit-plus&quot;,27],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;0.171.1&quot;,&quot;packages&quot;:1,&quot;externalRepos&quot;:1,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@wardic/foldkit&quot;]},&quot;packages&quot;:40,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:11,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;alchemy&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:52,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.9999999999999999,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;}},{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},&quot;rows&quot;:[{&quot;target&quot;:&quot;alchemy&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:52,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.9999999999999999,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;}},{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/domain&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.3333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;@alchemy.run/domain&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:17,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.16666666666666666,&quot;examples&quot;:[{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/daytona&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.16666666666666666,&quot;examples&quot;:[{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;@alchemy.run/daytona&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/e2b&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.16666666666666666,&quot;examples&quot;:[{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;@alchemy.run/e2b&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/rivet&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.16666666666666666,&quot;examples&quot;:[{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;@alchemy.run/rivet&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/aws&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.07692307692307693,&quot;examples&quot;:[{&quot;repo&quot;:&quot;alchemy-run/alchemy&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@alchemy.run/domain&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Fdomain/2.0.0-beta.88&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@alchemy.run/aws&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;target&quot;:&quot;@distilled.cloud/aws&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Faws/2.0.0-beta.88&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/s3&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:11,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.07692307692307693,&quot;examples&quot;:[{&quot;repo&quot;:&quot;alchemy-run/alchemy&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@alchemy.run/domain&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Fdomain/2.0.0-beta.88&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@alchemy.run/aws&quot;,&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;target&quot;:&quot;@distilled.cloud/s3&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alchemy.run%2Faws/2.0.0-beta.88&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;alchemy&quot;,&quot;score&quot;:0.9999999999999999,&quot;commonRepos&quot;:3},{&quot;name&quot;:&quot;@alchemy.run/domain&quot;,&quot;score&quot;:0.3333333333333333,&quot;commonRepos&quot;:1},{&quot;name&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;score&quot;:0.16666666666666666,&quot;commonRepos&quot;:1}]},&quot;alchemy&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;pkishorez/monorepo&quot;,5],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;packages&quot;:69,&quot;externalRepos&quot;:26,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@alchemy-unifi/network&quot;,&quot;@alchemy.run/1password&quot;,&quot;@alchemy.run/acme&quot;,&quot;@alchemy.run/ai&quot;,&quot;@alchemy.run/archil&quot;,&quot;@alchemy.run/aws&quot;,&quot;@alchemy.run/axiom&quot;,&quot;@alchemy.run/better-auth&quot;]},&quot;packages&quot;:100,&quot;sameRepo&quot;:37,&quot;missingRepo&quot;:1,&quot;externalRepos&quot;:52,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;foldkit&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:11,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.9999999999999999,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;}},{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},&quot;rows&quot;:[{&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;commonRepos&quot;:17,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:17,&quot;sameReleaseRepos&quot;:17,&quot;sharedPackages&quot;:[&quot;@alchemy.run/ai&quot;,&quot;@alchemy.run/better-auth&quot;,&quot;@alchemy.run/domain&quot;,&quot;@alchemy.run/drizzle&quot;,&quot;@alchemy.run/effect-cluster&quot;,&quot;@alchemy.run/git&quot;,&quot;@alchemy.run/opencode&quot;,&quot;@alchemy.run/pi&quot;,&quot;@alecsibilia/ui-kit&quot;,&quot;@chimp-labs/keel-alchemy&quot;,&quot;@effect-durable-harness/cloudflare&quot;,&quot;@kestack/rpc-toolkit&quot;,&quot;@kestack/std-toolkit&quot;,&quot;@mw10013/rigging&quot;,&quot;@potion.run/pi-alchemy&quot;,&quot;@r_masseater/masseater-utils&quot;,&quot;@r_masseater/workers-otel&quot;,&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;@samebase/alchemy-kit&quot;,&quot;@signalgraph/devtools&quot;,&quot;@thomasfosterau/effect-auth-alchemy-cloudflare&quot;,&quot;@thomasfosterau/effect-connect-alchemy-cloudflare&quot;,&quot;@thomasfosterau/legation-alchemy-cloudflare&quot;,&quot;@yielded/sync-platform-alchemy-cf&quot;,&quot;alchemy-agent&quot;,&quot;effect-ci&quot;,&quot;spacefn&quot;],&quot;score&quot;:5.916666666666666,&quot;examples&quot;:[{&quot;repo&quot;:&quot;asibilia/luca-framework&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@alecsibilia/ui-kit&quot;,&quot;version&quot;:&quot;0.1.0-alpha.22&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alecsibilia%2Fui-kit/0.1.0-alpha.22&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@alecsibilia/ui-kit&quot;,&quot;version&quot;:&quot;0.1.0-alpha.22&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40alecsibilia%2Fui-kit/0.1.0-alpha.22&quot;}},{&quot;repo&quot;:&quot;chimp-labs/keel&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;}},{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;julianarchila/effect-durable-harness&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@effect-durable-harness/cloudflare&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-durable-harness%2Fcloudflare/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@effect-durable-harness/cloudflare&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-durable-harness%2Fcloudflare/0.3.0&quot;}},{&quot;repo&quot;:&quot;ksaldana1/alchemy_agent&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;alchemy-agent&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy-agent/0.1.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;alchemy-agent&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy-agent/0.1.0&quot;}},{&quot;repo&quot;:&quot;masseater/ecosystems&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@r_masseater/masseater-utils&quot;,&quot;version&quot;:&quot;0.20.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.85&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40r_masseater%2Fmasseater-utils/0.20.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@r_masseater/masseater-utils&quot;,&quot;version&quot;:&quot;0.20.1&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.85&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40r_masseater%2Fmasseater-utils/0.20.1&quot;}},{&quot;repo&quot;:&quot;mw10013/rigging&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@mw10013/rigging&quot;,&quot;version&quot;:&quot;0.23.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40mw10013%2Frigging/0.23.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@mw10013/rigging&quot;,&quot;version&quot;:&quot;0.23.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40mw10013%2Frigging/0.23.0&quot;}},{&quot;repo&quot;:&quot;pkishorez/monorepo&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@kestack/rpc-toolkit&quot;,&quot;version&quot;:&quot;0.0.6&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.84&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40kestack%2Frpc-toolkit/0.0.6&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@kestack/rpc-toolkit&quot;,&quot;version&quot;:&quot;0.0.6&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.84&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40kestack%2Frpc-toolkit/0.0.6&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;commonRepos&quot;:4,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:5,&quot;sameReleaseRepos&quot;:4,&quot;sharedPackages&quot;:[&quot;@alchemy.run/cloudflare&quot;,&quot;@alchemy.run/domain&quot;,&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;effect-ci&quot;,&quot;effect-sops&quot;,&quot;spacefn&quot;],&quot;score&quot;:1.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;darkmatter/effect-sops&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-sops&quot;,&quot;version&quot;:&quot;0.12.2&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.83&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-sops/0.12.2&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-sops&quot;,&quot;version&quot;:&quot;0.12.2&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^1.0.0-rc.13&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-sops/0.12.2&quot;}},{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;samebase/alchemy-cloudflare-workers-builds&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.20&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;}},{&quot;repo&quot;:&quot;space-fn/spacefn&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;spacefn&quot;,&quot;version&quot;:&quot;0.24.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/spacefn/0.24.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;spacefn&quot;,&quot;version&quot;:&quot;0.24.1&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/spacefn/0.24.1&quot;}}]},{&quot;target&quot;:&quot;foldkit&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:11,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@potion.run/pi-alchemy&quot;],&quot;score&quot;:0.9999999999999999,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;}},{&quot;repo&quot;:&quot;potion-run/pi-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@potion.run/pi-alchemy&quot;,&quot;version&quot;:&quot;0.0.1&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40potion.run%2Fpi-alchemy/0.0.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:3,&quot;sameReleaseRepos&quot;:3,&quot;sharedPackages&quot;:[&quot;@alchemy.run/archil&quot;,&quot;@alchemy.run/aws&quot;,&quot;@alchemy.run/cloudflare&quot;,&quot;@alchemy.run/convex&quot;,&quot;@alchemy.run/daytona&quot;,&quot;@alchemy.run/digitalocean&quot;,&quot;@alchemy.run/e2b&quot;,&quot;@alchemy.run/effect-cluster&quot;,&quot;@alchemy.run/fly&quot;,&quot;@alchemy.run/gcp&quot;,&quot;@alchemy.run/hetzner&quot;,&quot;@alchemy.run/kubernetes&quot;,&quot;@alchemy.run/modal&quot;,&quot;@alchemy.run/railway&quot;,&quot;@alchemy.run/rivet&quot;,&quot;@chimp-labs/keel-alchemy&quot;,&quot;betterstack-alchemy&quot;,&quot;spacefn&quot;],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;chimp-labs/keel&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;}},{&quot;repo&quot;:&quot;dominikvit-com/betterstack-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;betterstack-alchemy&quot;,&quot;version&quot;:&quot;0.1.0-beta.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/betterstack-alchemy/0.1.0-beta.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;betterstack-alchemy&quot;,&quot;version&quot;:&quot;0.1.0-beta.1&quot;,&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/betterstack-alchemy/0.1.0-beta.1&quot;}},{&quot;repo&quot;:&quot;space-fn/spacefn&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;spacefn&quot;,&quot;version&quot;:&quot;0.24.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/spacefn/0.24.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;spacefn&quot;,&quot;version&quot;:&quot;0.24.1&quot;,&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/spacefn/0.24.1&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;commonRepos&quot;:3,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:3,&quot;sameReleaseRepos&quot;:3,&quot;sharedPackages&quot;:[&quot;@mw10013/rigging&quot;,&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;effect-ci&quot;],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;mw10013/rigging&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@mw10013/rigging&quot;,&quot;version&quot;:&quot;0.23.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40mw10013%2Frigging/0.23.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@mw10013/rigging&quot;,&quot;version&quot;:&quot;0.23.0&quot;,&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40mw10013%2Frigging/0.23.0&quot;}},{&quot;repo&quot;:&quot;samebase/alchemy-cloudflare-workers-builds&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;}}]},{&quot;target&quot;:&quot;effect-qb&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@effect-auth/core&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;nr1brolyfan/effect-auth&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@effect-auth/core&quot;,&quot;version&quot;:&quot;0.1.0-alpha.3&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.44 \u003c3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-auth%2Fcore/0.1.0-alpha.3&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@effect-auth/core&quot;,&quot;version&quot;:&quot;0.1.0-alpha.3&quot;,&quot;target&quot;:&quot;effect-qb&quot;,&quot;type&quot;:&quot;optional peer&quot;,&quot;range&quot;:&quot;4.0.0-beta.66&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-auth%2Fcore/0.1.0-alpha.3&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/test&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@systemfsoftware/alchemy-stack-layer&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;systemfsoftware/systemfsoftware&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@systemfsoftware/alchemy-stack-layer&quot;,&quot;version&quot;:&quot;0.1.6&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40systemfsoftware%2Falchemy-stack-layer/0.1.6&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@systemfsoftware/alchemy-stack-layer&quot;,&quot;version&quot;:&quot;0.1.6&quot;,&quot;target&quot;:&quot;@alchemy.run/test&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40systemfsoftware%2Falchemy-stack-layer/0.1.6&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/posthog&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:52,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@thomasfosterau/alchemy-posthog&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;thomasfosterau/alchemy-ext&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@thomasfosterau/alchemy-posthog&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Falchemy-posthog/0.1.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@thomasfosterau/alchemy-posthog&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;@distilled.cloud/posthog&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Falchemy-posthog/0.1.0&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;score&quot;:5.916666666666667,&quot;commonRepos&quot;:17},{&quot;name&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;score&quot;:1.25,&quot;commonRepos&quot;:4},{&quot;name&quot;:&quot;foldkit&quot;,&quot;score&quot;:0.9999999999999999,&quot;commonRepos&quot;:3}]},&quot;@effect-messaging/core&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;packages&quot;:2,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@effect-messaging/amqp&quot;,&quot;@effect-messaging/nats&quot;]},&quot;packages&quot;:2,&quot;sameRepo&quot;:2,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;@effect-messaging/nats&quot;,&quot;commonRepos&quot;:0,&quot;sourceRepos&quot;:0,&quot;targetRepos&quot;:0,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0,&quot;examples&quot;:[]},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@effect-messaging/nats&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:0,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;@effect-messaging/core&quot;,&quot;commonRepos&quot;:0,&quot;sourceRepos&quot;:0,&quot;targetRepos&quot;:0,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0,&quot;examples&quot;:[]},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@confect/core&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;12.0.0&quot;,&quot;packages&quot;:6,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@confect/cli&quot;,&quot;@confect/js&quot;,&quot;@confect/react&quot;,&quot;@confect/server&quot;,&quot;@confect/test&quot;,&quot;@confect/ui&quot;]},&quot;packages&quot;:7,&quot;sameRepo&quot;:7,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@confect/react&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;12.0.0&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:0,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@effect-aws/client-s3&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;konker.dev/packages&quot;,1],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:1,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:1,&quot;repoKnown&quot;:true},&quot;rows&quot;:[{&quot;target&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:4,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@konker.dev/tiny-filesystem-fp&quot;],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;0.2.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;}}]},{&quot;target&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:5,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/middleware-fp&quot;,&quot;version&quot;:&quot;0.0.5-rc1&quot;,&quot;target&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;^0.0.16&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Fmiddleware-fp/0.0.5-rc1&quot;}}]},{&quot;target&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:4,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-treecrawler-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;0.2.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-treecrawler-fp/0.2.0&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1},{&quot;name&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1},{&quot;name&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1}]},&quot;@effect-aws/client-sqs&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;sucasa-finance/effect-workflow-lambda&quot;,1],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0&quot;,&quot;packages&quot;:1,&quot;externalRepos&quot;:1,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;effect-workflow-lambda&quot;]},&quot;packages&quot;:1,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:1,&quot;repoKnown&quot;:true},&quot;rows&quot;:[{&quot;target&quot;:&quot;@effect-aws/lambda&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;effect-workflow-lambda&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;sucasa-finance/effect-workflow-lambda&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-workflow-lambda&quot;,&quot;version&quot;:&quot;0.2.1&quot;,&quot;target&quot;:&quot;@effect-aws/client-sqs&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-workflow-lambda/0.2.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-workflow-lambda&quot;,&quot;version&quot;:&quot;0.2.1&quot;,&quot;target&quot;:&quot;@effect-aws/lambda&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-workflow-lambda/0.2.1&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@effect-aws/lambda&quot;,&quot;score&quot;:0.5,&quot;commonRepos&quot;:1}]}}},&quot;required&quot;:{&quot;graph&quot;:{&quot;repos&quot;:114,&quot;targets&quot;:108},&quot;info&quot;:{&quot;foldkit&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;doeixd/foldkit-plus&quot;,26],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;0.171.1&quot;,&quot;packages&quot;:1,&quot;externalRepos&quot;:1,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@wardic/foldkit&quot;]},&quot;packages&quot;:36,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:8,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;alchemy&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:8,&quot;targetRepos&quot;:39,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;}}]},&quot;rows&quot;:[{&quot;target&quot;:&quot;alchemy&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:8,&quot;targetRepos&quot;:39,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/domain&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:8,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.3333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;@alchemy.run/domain&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;alchemy&quot;,&quot;score&quot;:0.8333333333333333,&quot;commonRepos&quot;:2},{&quot;name&quot;:&quot;@alchemy.run/domain&quot;,&quot;score&quot;:0.3333333333333333,&quot;commonRepos&quot;:1}]},&quot;alchemy&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;thomasfosterau/alchemy-ext&quot;,3],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0-beta.88&quot;,&quot;packages&quot;:59,&quot;externalRepos&quot;:18,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@alchemy-unifi/network&quot;,&quot;@alchemy.run/1password&quot;,&quot;@alchemy.run/acme&quot;,&quot;@alchemy.run/ai&quot;,&quot;@alchemy.run/archil&quot;,&quot;@alchemy.run/aws&quot;,&quot;@alchemy.run/axiom&quot;,&quot;@alchemy.run/better-auth&quot;]},&quot;packages&quot;:81,&quot;sameRepo&quot;:36,&quot;missingRepo&quot;:1,&quot;externalRepos&quot;:39,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;foldkit&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:8,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;}}]},&quot;rows&quot;:[{&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;commonRepos&quot;:9,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:9,&quot;sameReleaseRepos&quot;:9,&quot;sharedPackages&quot;:[&quot;@alchemy.run/git&quot;,&quot;@chimp-labs/keel-alchemy&quot;,&quot;@effect-durable-harness/cloudflare&quot;,&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;@thomasfosterau/effect-auth-alchemy-cloudflare&quot;,&quot;@thomasfosterau/effect-connect-alchemy-cloudflare&quot;,&quot;@thomasfosterau/legation-alchemy-cloudflare&quot;,&quot;@yielded/sync-platform-alchemy-cf&quot;,&quot;alchemy-agent&quot;,&quot;effect-ci&quot;],&quot;score&quot;:3.0833333333333335,&quot;examples&quot;:[{&quot;repo&quot;:&quot;chimp-labs/keel&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;}},{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;julianarchila/effect-durable-harness&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@effect-durable-harness/cloudflare&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-durable-harness%2Fcloudflare/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@effect-durable-harness/cloudflare&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40effect-durable-harness%2Fcloudflare/0.3.0&quot;}},{&quot;repo&quot;:&quot;ksaldana1/alchemy_agent&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;alchemy-agent&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy-agent/0.1.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;alchemy-agent&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/alchemy-agent/0.1.0&quot;}},{&quot;repo&quot;:&quot;samebase/alchemy-cloudflare-workers-builds&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;}},{&quot;repo&quot;:&quot;thomasfosterau/effect-auth&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@thomasfosterau/effect-auth-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.16.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Feffect-auth-alchemy-cloudflare/0.16.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@thomasfosterau/effect-auth-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.16.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Feffect-auth-alchemy-cloudflare/0.16.0&quot;}},{&quot;repo&quot;:&quot;thomasfosterau/effect-connect&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@thomasfosterau/effect-connect-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.10.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Feffect-connect-alchemy-cloudflare/0.10.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@thomasfosterau/effect-connect-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.10.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Feffect-connect-alchemy-cloudflare/0.10.0&quot;}},{&quot;repo&quot;:&quot;thomasfosterau/legation&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@thomasfosterau/legation-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.12.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Flegation-alchemy-cloudflare/0.12.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@thomasfosterau/legation-alchemy-cloudflare&quot;,&quot;version&quot;:&quot;0.12.0&quot;,&quot;target&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Flegation-alchemy-cloudflare/0.12.0&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:2,&quot;sharedPackages&quot;:[&quot;@alchemy.run/archil&quot;,&quot;@alchemy.run/aws&quot;,&quot;@alchemy.run/cloudflare&quot;,&quot;@alchemy.run/daytona&quot;,&quot;@alchemy.run/digitalocean&quot;,&quot;@alchemy.run/e2b&quot;,&quot;@alchemy.run/fly&quot;,&quot;@alchemy.run/gcp&quot;,&quot;@alchemy.run/hetzner&quot;,&quot;@alchemy.run/kubernetes&quot;,&quot;@alchemy.run/modal&quot;,&quot;@alchemy.run/railway&quot;,&quot;@chimp-labs/keel-alchemy&quot;,&quot;betterstack-alchemy&quot;],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;chimp-labs/keel&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@chimp-labs/keel-alchemy&quot;,&quot;version&quot;:&quot;0.1.4&quot;,&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40chimp-labs%2Fkeel-alchemy/0.1.4&quot;}},{&quot;repo&quot;:&quot;dominikvit-com/betterstack-alchemy&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;betterstack-alchemy&quot;,&quot;version&quot;:&quot;0.1.0-beta.1&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/betterstack-alchemy/0.1.0-beta.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;betterstack-alchemy&quot;,&quot;version&quot;:&quot;0.1.0-beta.1&quot;,&quot;target&quot;:&quot;@alchemy.run/docker&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/betterstack-alchemy/0.1.0-beta.1&quot;}}]},{&quot;target&quot;:&quot;foldkit&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:8,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.8333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;doeixd/foldkit-plus&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;foldkit-remote-domain&quot;,&quot;version&quot;:&quot;0.3.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.86&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-remote-domain/0.3.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;foldkit-agent&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/foldkit-agent/0.15.0&quot;}},{&quot;repo&quot;:&quot;gaganref/confect&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@gaganref/confect-alchemy&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.85 \u003c2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-alchemy/10.6.0-fork.73&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@gaganref/confect-foldkit&quot;,&quot;version&quot;:&quot;10.6.0-fork.73&quot;,&quot;target&quot;:&quot;foldkit&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^0.170.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40gaganref%2Fconfect-foldkit/10.6.0-fork.73&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:3,&quot;sameReleaseRepos&quot;:2,&quot;sharedPackages&quot;:[&quot;@alchemy.run/cloudflare&quot;,&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;effect-ci&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;samebase/alchemy-cloudflare-workers-builds&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;@distilled.cloud/cloudflare&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.20&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;commonRepos&quot;:2,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:2,&quot;sharedPackages&quot;:[&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;effect-ci&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;ericclemmons/effect-ci&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-ci&quot;,&quot;version&quot;:&quot;0.1.79&quot;,&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-ci/0.1.79&quot;}},{&quot;repo&quot;:&quot;samebase/alchemy-cloudflare-workers-builds&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@samebase/alchemy-cloudflare-workers-builds&quot;,&quot;version&quot;:&quot;0.6.0&quot;,&quot;target&quot;:&quot;@alchemy.run/github&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40samebase%2Falchemy-cloudflare-workers-builds/0.6.0&quot;}}]},{&quot;target&quot;:&quot;@alchemy.run/test&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@systemfsoftware/alchemy-stack-layer&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;systemfsoftware/systemfsoftware&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@systemfsoftware/alchemy-stack-layer&quot;,&quot;version&quot;:&quot;0.1.6&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40systemfsoftware%2Falchemy-stack-layer/0.1.6&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@systemfsoftware/alchemy-stack-layer&quot;,&quot;version&quot;:&quot;0.1.6&quot;,&quot;target&quot;:&quot;@alchemy.run/test&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;2.0.0-beta.87&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40systemfsoftware%2Falchemy-stack-layer/0.1.6&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/posthog&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@thomasfosterau/alchemy-posthog&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;thomasfosterau/alchemy-ext&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@thomasfosterau/alchemy-posthog&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0-beta.88&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Falchemy-posthog/0.1.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@thomasfosterau/alchemy-posthog&quot;,&quot;version&quot;:&quot;0.1.0&quot;,&quot;target&quot;:&quot;@distilled.cloud/posthog&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;1.0.0-rc.23&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40thomasfosterau%2Falchemy-posthog/0.1.0&quot;}}]},{&quot;target&quot;:&quot;@distilled.cloud/gcp&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:39,&quot;targetRepos&quot;:2,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@alchemy.run/gcp&quot;,&quot;@microagi/alchemy-gcp&quot;],&quot;score&quot;:0.3333333333333333,&quot;examples&quot;:[{&quot;repo&quot;:&quot;microagi-labs/alchemy-v2-gcp&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@microagi/alchemy-gcp&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;alchemy&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=2.0.0-beta.72&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40microagi%2Falchemy-gcp/0.15.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@microagi/alchemy-gcp&quot;,&quot;version&quot;:&quot;0.15.0&quot;,&quot;target&quot;:&quot;@distilled.cloud/gcp&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;&gt;=1.0.0-rc.4&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40microagi%2Falchemy-gcp/0.15.0&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@alchemy.run/cloudflare&quot;,&quot;score&quot;:3.083333333333333,&quot;commonRepos&quot;:9},{&quot;name&quot;:&quot;@alchemy.run/docker&quot;,&quot;score&quot;:0.8333333333333333,&quot;commonRepos&quot;:2},{&quot;name&quot;:&quot;foldkit&quot;,&quot;score&quot;:0.8333333333333333,&quot;commonRepos&quot;:2}]},&quot;@effect-messaging/core&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;packages&quot;:2,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@effect-messaging/amqp&quot;,&quot;@effect-messaging/nats&quot;]},&quot;packages&quot;:2,&quot;sameRepo&quot;:2,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;@effect-messaging/nats&quot;,&quot;commonRepos&quot;:0,&quot;sourceRepos&quot;:0,&quot;targetRepos&quot;:0,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0,&quot;examples&quot;:[]},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@effect-messaging/nats&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;1.0.0-beta.1&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:0,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;cross&quot;:{&quot;target&quot;:&quot;@effect-messaging/core&quot;,&quot;commonRepos&quot;:0,&quot;sourceRepos&quot;:0,&quot;targetRepos&quot;:0,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0,&quot;examples&quot;:[]},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@confect/core&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;12.0.0&quot;,&quot;packages&quot;:6,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;@confect/cli&quot;,&quot;@confect/js&quot;,&quot;@confect/react&quot;,&quot;@confect/server&quot;,&quot;@confect/test&quot;,&quot;@confect/ui&quot;]},&quot;packages&quot;:7,&quot;sameRepo&quot;:7,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@confect/react&quot;:{&quot;adoption&quot;:{&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;12.0.0&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:0,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:0,&quot;repoKnown&quot;:true},&quot;rows&quot;:[],&quot;byRaw&quot;:[]},&quot;@effect-aws/client-s3&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;konker.dev/packages&quot;,1],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0&quot;,&quot;packages&quot;:0,&quot;externalRepos&quot;:0,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[]},&quot;packages&quot;:1,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:1,&quot;repoKnown&quot;:true},&quot;rows&quot;:[{&quot;target&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:4,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;@konker.dev/tiny-filesystem-fp&quot;],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;0.2.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;}}]},{&quot;target&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:5,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/middleware-fp&quot;,&quot;version&quot;:&quot;0.0.5-rc1&quot;,&quot;target&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;^0.0.16&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Fmiddleware-fp/0.0.5-rc1&quot;}}]},{&quot;target&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:4,&quot;sameReleaseRepos&quot;:0,&quot;sharedPackages&quot;:[],&quot;score&quot;:0.25,&quot;examples&quot;:[{&quot;repo&quot;:&quot;konker.dev/packages&quot;,&quot;sameRelease&quot;:false,&quot;a&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-filesystem-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@effect-aws/client-s3&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^1.10.3&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-filesystem-fp/0.2.0&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;@konker.dev/tiny-treecrawler-fp&quot;,&quot;version&quot;:&quot;0.2.0&quot;,&quot;target&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;type&quot;:&quot;runtime&quot;,&quot;range&quot;:&quot;0.2.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/%40konker.dev%2Ftiny-treecrawler-fp/0.2.0&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@konker.dev/tiny-error-fp&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1},{&quot;name&quot;:&quot;@konker.dev/effect-ts-prelude&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1},{&quot;name&quot;:&quot;@konker.dev/tiny-event-fp&quot;,&quot;score&quot;:0.25,&quot;commonRepos&quot;:1}]},&quot;@effect-aws/client-sqs&quot;:{&quot;adoption&quot;:{&quot;topExternal&quot;:[&quot;sucasa-finance/effect-workflow-lambda&quot;,1],&quot;selectedEvidence&quot;:{&quot;version&quot;:&quot;2.0.0&quot;,&quot;packages&quot;:1,&quot;externalRepos&quot;:1,&quot;unsupportedRanges&quot;:0,&quot;witnesses&quot;:[&quot;effect-workflow-lambda&quot;]},&quot;packages&quot;:1,&quot;sameRepo&quot;:0,&quot;missingRepo&quot;:0,&quot;externalRepos&quot;:1,&quot;repoKnown&quot;:true},&quot;rows&quot;:[{&quot;target&quot;:&quot;@effect-aws/lambda&quot;,&quot;commonRepos&quot;:1,&quot;sourceRepos&quot;:1,&quot;targetRepos&quot;:1,&quot;sameReleaseRepos&quot;:1,&quot;sharedPackages&quot;:[&quot;effect-workflow-lambda&quot;],&quot;score&quot;:0.5,&quot;examples&quot;:[{&quot;repo&quot;:&quot;sucasa-finance/effect-workflow-lambda&quot;,&quot;sameRelease&quot;:true,&quot;a&quot;:{&quot;package&quot;:&quot;effect-workflow-lambda&quot;,&quot;version&quot;:&quot;0.2.1&quot;,&quot;target&quot;:&quot;@effect-aws/client-sqs&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-workflow-lambda/0.2.1&quot;},&quot;b&quot;:{&quot;package&quot;:&quot;effect-workflow-lambda&quot;,&quot;version&quot;:&quot;0.2.1&quot;,&quot;target&quot;:&quot;@effect-aws/lambda&quot;,&quot;type&quot;:&quot;required peer&quot;,&quot;range&quot;:&quot;^2.0.0&quot;,&quot;url&quot;:&quot;https://registry.npmjs.org/effect-workflow-lambda/0.2.1&quot;}}]}],&quot;byRaw&quot;:[{&quot;name&quot;:&quot;@effect-aws/lambda&quot;,&quot;score&quot;:0.5,&quot;commonRepos&quot;:1}]}}}}&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const data = JSON.parse(document.getElementById(&#x27;dataset&#x27;).textContent);
+  const focus = document.getElementById(&#x27;focus&#x27;);
+  const scope = document.getElementById(&#x27;scope&#x27;);
+  const profile = document.getElementById(&#x27;profile&#x27;);
+  const rank = document.getElementById(&#x27;rank&#x27;);
+  const detail = document.getElementById(&#x27;detail&#x27;);
+  let selected;
+  const plural = (n, singular, multiple) =&gt; n + &#x27; &#x27; + (n === 1 ? singular : multiple);
+  const node = (tag, text, className) =&gt; {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  };
+  for (const name of data.focused) {
+    const option = node(&#x27;option&#x27;, name);
+    option.value = name;
+    focus.append(option);
+  }
+  function link(evidence) {
+    const anchor = node(&#x27;a&#x27;, evidence.package + &#x27;@&#x27; + evidence.version);
+    anchor.href = evidence.url;
+    anchor.rel = &#x27;noopener&#x27;;
+    anchor.target = &#x27;_blank&#x27;;
+    return anchor;
+  }
+  function description(evidence) {
+    const row = node(&#x27;span&#x27;);
+    row.append(link(evidence), &#x27; declares &#x27;, node(&#x27;code&#x27;, evidence.target), &#x27; · &#x27;, evidence.type, &#x27; &#x27;, node(&#x27;code&#x27;, evidence.range));
+    return row;
+  }
+  function showDetail(item) {
+    detail.replaceChildren(node(&#x27;h2&#x27;, item ? focus.value + &#x27; and &#x27; + item.target : &#x27;Repository evidence&#x27;));
+    if (!item) {
+      detail.append(node(&#x27;p&#x27;,&#x27;No shared repository matches this selection.&#x27;));
+      return;
+    }
+    detail.append(node(&#x27;p&#x27;, plural(item.commonRepos, &#x27;shared repository&#x27;, &#x27;shared repositories&#x27;) + &#x27; · &#x27; +
+      plural(item.sameReleaseRepos, &#x27;with a same-release witness&#x27;, &#x27;with a same-release witness&#x27;)));
+    if (item.sharedPackages.length) {
+      detail.append(node(&#x27;p&#x27;, &#x27;Direct package-level overlaps, including same-repository consumers: &#x27; + item.sharedPackages.join(&#x27;, &#x27;) + &#x27;.&#x27;, &#x27;small subtle&#x27;));
+    }
+    if (!item.examples.length) {
+      detail.append(node(&#x27;p&#x27;, &#x27;No individual repository has qualifying declarations for both packages in this scope.&#x27;, &#x27;small subtle&#x27;));
+      return;
+    }
+    const list = node(&#x27;ol&#x27;, null, &#x27;proof small&#x27;);
+    for (const witness of item.examples.slice(0, 4)) {
+      const row = node(&#x27;li&#x27;, null, &#x27;proof-entry&#x27;);
+      row.append(node(&#x27;strong&#x27;, witness.repo), node(&#x27;p&#x27;, witness.sameRelease ? &#x27;Same retained release&#x27; : &#x27;Separate retained releases&#x27;, &#x27;small subtle&#x27;),
+        description(witness.a), node(&#x27;br&#x27;), description(witness.b));
+      list.append(row);
+    }
+    detail.append(list);
+    if (item.commonRepos &gt; 4) detail.append(node(&#x27;p&#x27;, &#x27;Showing four of &#x27; + item.commonRepos + &#x27; repositories.&#x27;, &#x27;small subtle&#x27;));
+  }
+  function update(reset, updateRows = true) {
+    const dataForFocus = data[scope.value].info[focus.value];
+    const { adoption, rows, cross } = dataForFocus;
+    const options = [...rows];
+    if (cross &amp;&amp; !options.some(item =&gt; item.target === cross.target)) options.push(cross);
+    if (reset || !options.some(item =&gt; item.target === selected)) selected = cross?.target ?? options[0]?.target;
+    const count = dataForFocus.adoption.packages;
+    const fromOther = count - adoption.sameRepo - adoption.missingRepo;
+    profile.replaceChildren(
+      node(&#x27;strong&#x27;, plural(count, &#x27;consuming package&#x27;, &#x27;consuming packages&#x27;)),
+      node(&#x27;span&#x27;, plural(adoption.sameRepo, &#x27;same-repo package&#x27;, &#x27;same-repo packages&#x27;) + &#x27; · &#x27; +
+        plural(adoption.missingRepo, &#x27;with unknown repo&#x27;, &#x27;with unknown repo&#x27;) + &#x27; · &#x27; +
+        plural(fromOther, &#x27;in another repo&#x27;, &#x27;in other repos&#x27;) + &#x27; across &#x27; +
+        plural(adoption.externalRepos, &#x27;repository&#x27;, &#x27;repositories&#x27;))
+    );
+    if (adoption.topExternal) {
+      profile.append(node(&#x27;span&#x27;, &#x27;Largest other repo by package count: &#x27; + adoption.topExternal[0] + &#x27; · &#x27; + plural(adoption.topExternal[1], &#x27;package&#x27;, &#x27;packages&#x27;)));
+    }
+    if (adoption.selectedEvidence) {
+      const version = adoption.selectedEvidence;
+      const unsupported = version.unsupportedRanges
+        ? &#x27; · &#x27; + plural(version.unsupportedRanges, &#x27;range could not be parsed&#x27;, &#x27;ranges could not be parsed&#x27;)
+        : &#x27;&#x27;;
+      profile.append(node(&#x27;span&#x27;, &#x27;Ranges matching &#x27; + focus.value + &#x27;@&#x27; + version.version + &#x27;: &#x27; +
+        plural(version.packages, &#x27;package&#x27;, &#x27;packages&#x27;) + &#x27; · &#x27; + plural(version.externalRepos, &#x27;other repo&#x27;, &#x27;other repos&#x27;) + unsupported));
+    }
+    if (updateRows) {
+      rank.replaceChildren();
+      const max = Math.max(1e-9, ...options.map(item =&gt; item.score));
+      for (const item of options.slice(0, 9)) {
+        const wrapper = node(&#x27;li&#x27;);
+        const button = node(&#x27;button&#x27;, null, &#x27;choice&#x27;);
+        button.type = &#x27;button&#x27;;
+        button.dataset.target = item.target;
+        button.setAttribute(&#x27;aria-pressed&#x27;, String(item.target === selected));
+        const line = node(&#x27;span&#x27;, null, &#x27;choice-row&#x27;);
+        line.append(node(&#x27;strong&#x27;, item.target), node(&#x27;span&#x27;, plural(item.commonRepos, &#x27;repo&#x27;, &#x27;repos&#x27;) + &#x27; · &#x27; + item.score.toFixed(2)));
+        const track = node(&#x27;span&#x27;, null, &#x27;score-track&#x27;);
+        track.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
+        const fill = node(&#x27;span&#x27;, null, &#x27;score-fill&#x27;);
+        fill.style.width = 100 * item.score / max + &#x27;%&#x27;;
+        track.append(fill);
+        button.append(line, track);
+        button.addEventListener(&#x27;click&#x27;, () =&gt; {
+          selected = item.target;
+          for (const option of rank.querySelectorAll(&#x27;button&#x27;)) option.setAttribute(&#x27;aria-pressed&#x27;, String(option.dataset.target === selected));
+          update(false, false);
+        });
+        wrapper.append(button);
+        rank.append(wrapper);
+      }
+      if (!options.length) rank.append(node(&#x27;li&#x27;,&#x27;No qualifying shared repositories.&#x27;, &#x27;subtle small&#x27;));
+    }
+    showDetail(options.find(item =&gt; item.target === selected));
+  }
+  focus.addEventListener(&#x27;change&#x27;, () =&gt; update(true));
+  scope.addEventListener(&#x27;change&#x27;, () =&gt; update(false));
+  update(true);
+  if (window.parent !== window &amp;&amp; typeof ResizeObserver !== &#x27;undefined&#x27;) {
+    const observer = new ResizeObserver(() =&gt; window.parent.postMessage({
+      prototype: &#x27;co-consumers&#x27;, height: document.body.scrollHeight,
+    }, &#x27;*&#x27;));
+    observer.observe(document.body);
+  }
+})();
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const send = () =&gt; parent.postMessage({type:&quot;topology-height&quot;,height:document.body.scrollHeight},&quot;*&quot;);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  window.addEventListener(&quot;load&quot;, send, {once:true});
+})();
+&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></details>
+    </section>
+
+    <section class="research-section" id="resilience" aria-labelledby="resilience-title">
+      <h2 id="resilience-title" class="heading-1">Alternative paths and bottlenecks</h2>
+      
+  <p>A block-cut view exposes the parts of the undirected graph that stay connected after any one internal package is removed. The biconnected blocks overlap at articulation packages. A pairwise minimum cut adds a concrete question about how many links must be removed to disconnect two centers.</p>
+  <ul>
+    <li>Filtering out optional-only links shrinks the Alchemy-containing component from 329 to 287 packages. Its largest biconnected block shrinks from 126 to 53, and the block shared by Alchemy and Foldkit from 126 to 42.</li>
+    <li>Removing Alchemy leaves 86 packages outside the largest remaining piece with all edges, and 168 with runtime and required peers. Removing Foldkit leaves 22 in both projections. Removing <code>@thomasfosterau/effect-jsonapi</code> goes from leaving no packages outside the largest piece to leaving 16.</li>
+    <li>Separating Alchemy from Foldkit requires a minimum of five undirected links with all declarations and three with required declarations. The minimum intermediate-package cut drops from four to two. The two packages in a required-only separator are <code>@gaganref/confect-alchemy</code> and <code>foldkit-remote-domain</code>.</li>
+  </ul>
+  <p><strong>Visual.</strong> Pair a component map with a cut summary that shows disconnected piece sizes and the declarations affected by the filter. Use the result to prioritize integration reviews. It measures alternate undirected graph paths, and runtime impact requires deployment evidence.</p>
+
+      <p class="source-line"><a href="https://github.com/lloydrichards/proj_okf-graph/blob/374153c99f54d62bb3dc794f72d0cca6e8e47895/packages/graph-goodies/src/Connectivity.ts">graph-goodies minimum cut</a><a href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.components.biconnected_components.html">Biconnected components</a></p>
+      <details class="prototype"><summary>Open bottleneck prototype</summary><iframe class="prototype-frame" title="bottleneck" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Where optional links hold the graph together&lt;/title&gt;
+&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;
+&lt;style&gt;
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f7, #191b20);
+  --ink: light-dark(#24232d, #eeedf3);
+  --muted: light-dark(#5f5b6b, #b9b5c4);
+  --rule: light-dark(#dedbe4, #42404a);
+  --main: light-dark(#5e4695, #bca6fa);
+  --out: light-dark(#aa531e, #f0a66b);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+main { padding: clamp(1rem, 3vw, 2rem); max-width: 54rem; margin: 0 auto; }
+h1 { font-size: clamp(1.35rem, 4vw, 1.95rem); line-height: 1.13; margin: 0 0 .5rem; letter-spacing: -.015em; }
+p { margin: .3rem 0 .75rem; }
+label { font-weight: 700; }
+select { width: min(100%, 23rem); display: block; margin: .25rem 0 1rem; padding: .5rem; font: inherit; color: CanvasText; background: Canvas; border: 1px solid var(--rule); border-radius: .35rem; }
+.rows { display: grid; gap: .85rem; margin: .85rem 0; }
+figure { margin: 0; }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .6rem; }
+figcaption small { color: var(--muted); font-size: .85rem; }
+.bar { display: flex; height: 1.15rem; margin: .3rem 0 .28rem; }
+.bar &gt; span { display: block; }
+.main, .out { forced-color-adjust: none; }
+.main { background: var(--main); }
+.out { background: repeating-linear-gradient(135deg, var(--out) 0 4px, color-mix(in srgb, var(--out) 63%, var(--paper)) 4px 6px); }
+.readout, .legend { color: var(--muted); font-size: .83rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.legend &gt; span { display: inline-flex; align-items: center; gap: .32rem; }
+.legend i { width: .68rem; height: .68rem; }
+.rule { border: 0; border-top: 1px solid var(--rule); margin: 1rem 0 .75rem; }
+details { font-size: .88rem; }
+summary { cursor: pointer; font-weight: 650; }
+code { overflow-wrap: anywhere; }
+.cut { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin: .8rem 0 .5rem; }
+.cut dl { margin: 0; }
+.cut dt { margin: .12rem 0; font-weight: 680; }
+.cut dd { margin: 0; }
+@media (max-width: 400px) { .cut { grid-template-columns: 1fr; } }
+@media (forced-colors: active) { .main { background: Highlight; } .out { background: repeating-linear-gradient(135deg, CanvasText 0 3px, Canvas 3px 5px); outline: 1px solid CanvasText; } }
+@media print { body { background: white; color: black; } .bar &gt; span, .legend i { print-color-adjust: exact; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1&gt;Where optional links hold the graph together&lt;/h1&gt;
+  &lt;p&gt;Remove a package from the Alchemy-containing component and compare the pieces.&lt;/p&gt;
+  &lt;label for=&quot;removed&quot;&gt;Package removed&lt;/label&gt;
+  &lt;select id=&quot;removed&quot;&gt;
+    &lt;option value=&quot;alchemy&quot;&gt;alchemy&lt;/option&gt;
+    &lt;option value=&quot;foldkit&quot;&gt;foldkit&lt;/option&gt;
+    &lt;option value=&quot;@thomasfosterau/effect-jsonapi&quot;&gt;@thomasfosterau/effect-jsonapi&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;div class=&quot;rows&quot; id=&quot;rows&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;legend&quot;&gt;
+    &lt;span&gt;&lt;i class=&quot;main&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;Largest remaining piece&lt;/span&gt;
+    &lt;span&gt;&lt;i class=&quot;out&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;All smaller pieces combined&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;hr class=&quot;rule&quot;&gt;
+  &lt;details&gt;
+    &lt;summary&gt;How many cuts separate Alchemy from Foldkit?&lt;/summary&gt;
+    &lt;div class=&quot;cut&quot; id=&quot;cuts&quot;&gt;&lt;/div&gt;
+    &lt;p&gt;Each named set of intermediate packages is sufficient to disconnect the two centers. A minimum set can have several equally small alternatives.&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;p class=&quot;readout&quot;&gt;Undirected package pairs from the 18 December 2026 snapshot. Required pairs include runtime or non-optional peer declarations in any retained release. Package removal measures graph separation within each lens.&lt;/p&gt;
+  &lt;noscript&gt;&lt;p&gt;With every declaration, removing Alchemy leaves 86 packages outside the largest piece. In the required-only projection, it leaves 168. Foldkit leaves 22 in both.&lt;/p&gt;&lt;/noscript&gt;
+&lt;/main&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;data&quot;&gt;[{&quot;label&quot;:&quot;All declarations&quot;,&quot;total&quot;:329,&quot;vertexCut&quot;:[&quot;@alchemy.run/domain&quot;,&quot;@gaganref/confect-alchemy&quot;,&quot;@potion.run/pi-alchemy&quot;,&quot;foldkit-remote-domain&quot;],&quot;edgeCount&quot;:5,&quot;sharedBlock&quot;:126,&quot;packages&quot;:{&quot;alchemy&quot;:{&quot;largest&quot;:242,&quot;displaced&quot;:86,&quot;pieces&quot;:40},&quot;foldkit&quot;:{&quot;largest&quot;:306,&quot;displaced&quot;:22,&quot;pieces&quot;:10},&quot;@thomasfosterau/effect-jsonapi&quot;:{&quot;largest&quot;:328,&quot;displaced&quot;:0,&quot;pieces&quot;:1}}},{&quot;label&quot;:&quot;Required only&quot;,&quot;total&quot;:287,&quot;vertexCut&quot;:[&quot;@gaganref/confect-alchemy&quot;,&quot;foldkit-remote-domain&quot;],&quot;edgeCount&quot;:3,&quot;sharedBlock&quot;:42,&quot;packages&quot;:{&quot;alchemy&quot;:{&quot;largest&quot;:118,&quot;displaced&quot;:168,&quot;pieces&quot;:42},&quot;foldkit&quot;:{&quot;largest&quot;:264,&quot;displaced&quot;:22,&quot;pieces&quot;:10},&quot;@thomasfosterau/effect-jsonapi&quot;:{&quot;largest&quot;:270,&quot;displaced&quot;:16,&quot;pieces&quot;:2}}}]&lt;/script&gt;
+&lt;script&gt;
+const data = JSON.parse(document.getElementById(&#x27;data&#x27;).textContent);
+const select = document.getElementById(&#x27;removed&#x27;);
+const rows = document.getElementById(&#x27;rows&#x27;);
+const element = (tag, text, className) =&gt; {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+function update() {
+  rows.replaceChildren();
+  for (const lens of data) {
+    const row = lens.packages[select.value];
+    const figure = element(&#x27;figure&#x27;);
+    const caption = element(&#x27;figcaption&#x27;);
+    caption.append(element(&#x27;strong&#x27;, lens.label), element(&#x27;small&#x27;, lens.total + &#x27; packages before removal&#x27;));
+    const bar = element(&#x27;div&#x27;, &#x27;&#x27;, &#x27;bar&#x27;);
+    bar.setAttribute(&#x27;aria-hidden&#x27;, &#x27;true&#x27;);
+    for (const [key, count] of [[&#x27;main&#x27;, row.largest], [&#x27;out&#x27;, row.displaced]]) {
+      const segment = element(&#x27;span&#x27;, &#x27;&#x27;, key);
+      segment.style.width = (100 * count / data[0].total) + &#x27;%&#x27;;
+      bar.append(segment);
+    }
+    const stats = row.largest + &#x27; in largest piece · &#x27; + row.displaced + &#x27; in smaller pieces · &#x27; + row.pieces + (row.pieces === 1 ? &#x27; piece&#x27; : &#x27; pieces&#x27;);
+    figure.append(caption, bar, element(&#x27;div&#x27;, stats, &#x27;readout&#x27;));
+    rows.append(figure);
+  }
+}
+select.addEventListener(&#x27;change&#x27;, update);
+for (const lens of data) {
+  const detail = element(&#x27;dl&#x27;);
+  const witnesses = element(&#x27;dd&#x27;);
+  lens.vertexCut.forEach((name, i) =&gt; {
+    if (i) witnesses.append(&#x27;, &#x27;);
+    witnesses.append(element(&#x27;code&#x27;, name));
+  });
+  detail.append(element(&#x27;dt&#x27;, lens.label),
+    element(&#x27;dd&#x27;, lens.edgeCount + &#x27; links or &#x27; + lens.vertexCut.length + &#x27; intermediate packages&#x27;),
+    element(&#x27;dd&#x27;, lens.sharedBlock + &#x27; packages in their shared biconnected block&#x27;, &#x27;readout&#x27;),
+    witnesses);
+  document.getElementById(&#x27;cuts&#x27;).append(detail);
+}
+update();
+&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const send = () =&gt; parent.postMessage({type:&quot;topology-height&quot;,height:document.body.scrollHeight},&quot;*&quot;);
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+  window.addEventListener(&quot;load&quot;, send, {once:true});
+})();
+&lt;/script&gt;&lt;/body&gt;
+&lt;/html&gt;
+
+"></iframe></details>
+    </section>
+
+      
+    <section class="research-section" id="release-lens" aria-labelledby="release-title">
+      <h2 id="release-title" class="heading-1">Which release contributed the edge?</h2>
+      <p>A release comparison can surface evidence that a package-level map compresses. Selecting one atlas release per package removes 17 directed pairs. Alchemy loses six outgoing pairs, and Foldkit keeps its 40 direct neighbors.</p>
+      <div class="comparison">
+        <table class="delta-table" aria-label="Indexed connectivity by release scope">
+          <thead><tr><th scope="col">Indexed graph</th><th scope="col">All retained</th><th scope="col">Atlas selection</th></tr></thead>
+          <tbody><tr><th scope="row">Linked packages</th><td>1,128</td><td>1,125</td></tr><tr><th scope="row">Directed package pairs</th><td>1,991</td><td>1,974</td></tr><tr><th scope="row">Connected components</th><td>157</td><td>158</td></tr><tr><th scope="row">Largest component</th><td>329</td><td>322</td></tr></tbody>
+        </table>
+      </div>
+      <figure class="delta-chart">
+        <figcaption>Direct indexed neighbors (either direction)</figcaption>
+        <div class="delta-key"><span><i class="delta-dot full" aria-hidden="true"></i>All retained</span><span><i class="delta-dot selected" aria-hidden="true"></i>Atlas selection</span></div>
+        <ul class="bar-pairs">
+      <li><code>alchemy</code>
+        <div class="bar-row"><span class="bar bar-full" aria-hidden="true" style="--bar:100.0%"></span><span aria-label="All retained 107">107</span></div>
+        <div class="bar-row"><span class="bar bar-selected" aria-hidden="true" style="--bar:93.45794392523365%"></span><span aria-label="Selected release 100">100</span></div>
+      </li>
+      <li><code>foldkit</code>
+        <div class="bar-row"><span class="bar bar-full" aria-hidden="true" style="--bar:37.38317757009346%"></span><span aria-label="All retained 40">40</span></div>
+        <div class="bar-row"><span class="bar bar-selected" aria-hidden="true" style="--bar:37.38317757009346%"></span><span aria-label="Selected release 40">40</span></div>
+      </li></ul>
+      </figure>
+      <p>For example, <code>alchemy@2.0.0-beta.72</code> declares a runtime dependency on <code>@alchemy.run/cloudflare-runtime</code> at <code>2.0.0-beta.72</code>. That pair drops out under the selected-release rule. <a href="https://registry.npmjs.org/alchemy/2.0.0-beta.72">Alchemy release manifest</a></p>
+      <p>The same package pair can survive with a different compatibility declaration. NATS keeps its edge to Effect Messaging Core across the two retained tags.</p>
+      <div class="comparison">
+        <table class="release-table" aria-label="NATS peer declarations by retained release">
+          <thead><tr><th scope="col">NATS release</th><th scope="col">Core peer range</th><th scope="col">Effect peer range</th></tr></thead>
+          <tbody>
+      <tr><th scope="row"><a href="https://registry.npmjs.org/%40effect-messaging%2Fnats/0.7.6"><code>0.7.6</code></a> · latest</th>
+      <td><code>^0.2.43</code></td><td><code>^3.19.19</code></td></tr>
+      <tr><th scope="row"><a href="https://registry.npmjs.org/%40effect-messaging%2Fnats/1.0.0-beta.1"><code>1.0.0-beta.1</code></a> · beta</th>
+      <td><code>^1.0.0-beta.1</code></td><td><code>^4.0.2</code></td></tr></tbody>
+        </table>
+      </div>
+      <p>The atlas selection follows the index’s package selection field. For NATS it selects the beta. A declaration history should link each row to its manifest and carry a separate field for tested compatibility.</p>
+    </section>
+
+      <section class="research-section" aria-labelledby="scope-title">
+        <h2 id="scope-title" class="heading-1">Snapshot and scope</h2>
+        <p>The indexed-only atlas joins retained npm manifests from the December 18 snapshot to the December 14 Effect Universe index. Each prototype states its own projection. Package pairs, source releases, repository identities, and dependency types are kept distinct where they answer different review questions.</p>
+        <p>Topology can rank investigations for Issue #2. The evidence records should include a source URL, package version, and snapshot date. Leave stability, maturity, documentation, and maintenance assessments unknown where the source evidence does not support them.</p>
+        <p class="source-line"><a href="./dependency-atlas.html">December atlas and release download</a><a href="https://github.com/jpowersdev/effect-universe/issues/2">Issue #2 decision model and evidence fields</a></p>
+      </section>
+    </main>
+    <script>
+window.addEventListener("message", (event) => {
+  if (event.data?.type !== "topology-height" || !Number.isFinite(event.data.height)) return;
+  for (const frame of document.querySelectorAll(".prototype-frame")) {
+    if (frame.contentWindow !== event.source) continue;
+    const height = Math.min(3000, Math.max(280, Math.ceil(event.data.height)));
+    if (Math.abs(frame.clientHeight - height) > 4) frame.style.height = height + "px";
+  }
+});
+</script></body></html>

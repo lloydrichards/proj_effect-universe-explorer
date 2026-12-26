@@ -22,5 +22,6 @@ Run commands from the project root unless noted. For package-specific commands, 
 Run `rg --files .docs` from the workspace root to find project guides. You can edit the link labels and descriptions. Keep the Guides heading and link destinations so `stack-effect add` can find the entries.
 
 - [Explorer plan](development/explorer.md) — Data contract, graph decisions, and implementation order.
+- [Original dependency atlas](reference/dependency-atlas/README.md) — The HTML report and topology experiments that informed the Explorer.
 - [Telemetry](development/telemetry.md) — Inspect traces, metrics, and logs with the tools installed in this project.
 - [Testing](agents/testing.md) — Set up and run Vitest tests in a package.
