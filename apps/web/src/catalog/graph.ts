@@ -1,5 +1,19 @@
-import { Array as Arr, DateTime, Graph, Record, Schema } from "effect";
-import type { CatalogSummary } from "./protocol";
+import {
+  Array as Arr,
+  DateTime,
+  Graph,
+  Option,
+  Record,
+  Schema,
+  String as Str,
+} from "effect";
+import { corePackage } from "./force-settings";
+import type {
+  CatalogSummary,
+  Declaration,
+  Dependency,
+  PackageDetails,
+} from "./protocol";
 
 const dependencyRanges = Schema.Record(Schema.String, Schema.String);
 
@@ -14,17 +28,7 @@ export const ReleaseCatalog = Schema.Struct({
   generatedAt: Schema.DateTimeUtcFromString,
   packages: Schema.Record(Schema.String, Schema.Record(Schema.String, Release)),
 });
-type ReleaseCatalog = typeof ReleaseCatalog.Type;
-
-type Declaration = {
-  readonly version: string;
-  readonly range: string;
-  readonly kind:
-    | "runtime"
-    | "required-peer"
-    | "optional-peer"
-    | "optional-runtime";
-};
+export type ReleaseCatalog = typeof ReleaseCatalog.Type;
 
 function* declarations(
   version: string,
@@ -53,16 +57,10 @@ function* declarations(
   }
 }
 
-function indexedTargets(
-  source: Graph.NodeIndex,
-  versions: ReleaseCatalog["packages"][string],
-  nodes: ReadonlyMap<string, Graph.NodeIndex>,
-) {
-  const targets = new Map<Graph.NodeIndex, Array<Declaration>>();
+function targetsFromReleases(versions: ReleaseCatalog["packages"][string]) {
+  const targets = new Map<string, Array<Declaration>>();
   for (const [version, release] of Record.toEntries(versions)) {
-    for (const [targetName, declaration] of declarations(version, release)) {
-      const target = nodes.get(targetName);
-      if (target === undefined || source === target) continue;
+    for (const [target, declaration] of declarations(version, release)) {
       const existing = targets.get(target);
       if (existing) existing.push(declaration);
       else targets.set(target, [declaration]);
@@ -80,25 +78,28 @@ export function buildIndexedGraph(catalog: ReleaseCatalog) {
         ([name]) => [name, Graph.addNode(graph, name)] as const,
       ),
     );
+    if (!nodes.has(corePackage))
+      nodes.set(corePackage, Graph.addNode(graph, corePackage));
     for (const [name, versions] of packages) {
       const source = nodes.get(name);
       if (source === undefined) continue;
-      for (const [target, evidence] of indexedTargets(
-        source,
-        versions,
-        nodes,
-      )) {
-        Graph.addEdge(graph, source, target, evidence);
+      for (const [targetName, evidence] of targetsFromReleases(versions)) {
+        const target = nodes.get(targetName);
+        if (target !== undefined && source !== target) {
+          Graph.addEdge(graph, source, target, evidence);
+        }
       }
     }
   });
 }
 
+export type IndexedGraph = ReturnType<typeof buildIndexedGraph>;
+
 export function summarizeCatalog(
   catalog: ReleaseCatalog,
-  graph: ReturnType<typeof buildIndexedGraph>,
+  graph: IndexedGraph,
+  components = Graph.weaklyConnectedComponents(graph),
 ): CatalogSummary {
-  const components = Graph.weaklyConnectedComponents(graph);
   const isolatedPackages = Arr.filter(
     components,
     (part) => part.length === 1,
@@ -114,5 +115,57 @@ export function summarizeCatalog(
     links: Graph.edgeCount(graph),
     connectedGroups: components.length - isolatedPackages,
     isolatedPackages,
+    unknownRepositories: 0,
+  };
+}
+
+export function inspectPackage(
+  catalog: ReleaseCatalog,
+  graph: IndexedGraph,
+  id: Graph.NodeIndex,
+): PackageDetails | undefined {
+  const name = Graph.getNode(graph, id);
+  if (Option.isNone(name)) return undefined;
+  const versions = catalog.packages[name.value] ?? {};
+  const indexed = new Map<string, Graph.NodeIndex>();
+
+  for (const target of Graph.successors(graph, id)) {
+    const targetName = Graph.getNode(graph, target);
+    if (Option.isSome(targetName)) indexed.set(targetName.value, target);
+  }
+
+  const dependencies: Array<Dependency> = [];
+  for (const [target, evidence] of targetsFromReleases(versions)) {
+    if (target === name.value) continue;
+    const targetId = indexed.get(target);
+    dependencies.push(
+      targetId === undefined
+        ? { name: target, declarations: evidence }
+        : { id: targetId, name: target, declarations: evidence },
+    );
+  }
+
+  const outgoing = dependencies.sort((a, b) =>
+    Str.localeCompare(a.name, b.name),
+  );
+  const consumers: Array<Dependency> = [];
+  for (const index of Graph.incomingEdges(graph, id)) {
+    const edge = Graph.getEdge(graph, index);
+    if (Option.isNone(edge)) continue;
+    const source = edge.value.source;
+    const sourceName = Graph.getNode(graph, source);
+    if (Option.isSome(sourceName)) {
+      consumers.push({
+        id: source,
+        name: sourceName.value,
+        declarations: edge.value.data,
+      });
+    }
+  }
+
+  return {
+    releases: Record.size(versions),
+    dependencies: outgoing,
+    consumers: consumers.sort((a, b) => Str.localeCompare(a.name, b.name)),
   };
 }

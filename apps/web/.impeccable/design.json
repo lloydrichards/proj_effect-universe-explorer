@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T05:07:41Z",
+  "title": "Design System: Effect Universe Explorer HUD",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Selection cyan",
+        "tonalRamp": [
+          "oklch(15% 0.0195 211.4)",
+          "oklch(26% 0.0389 211.4)",
+          "oklch(38% 0.0584 211.4)",
+          "oklch(49% 0.0779 211.4)",
+          "oklch(61% 0.0779 211.4)",
+          "oklch(72% 0.0647 211.4)",
+          "oklch(84% 0.0460 211.4)",
+          "oklch(95% 0.0156 211.4)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "Deep teal ink",
+        "tonalRamp": [
+          "oklch(15% 0.0068 220.4)",
+          "oklch(26% 0.0137 220.4)",
+          "oklch(38% 0.0205 220.4)",
+          "oklch(49% 0.0273 220.4)",
+          "oklch(61% 0.0273 220.4)",
+          "oklch(72% 0.0227 220.4)",
+          "oklch(84% 0.0161 220.4)",
+          "oklch(95% 0.0055 220.4)"
+        ]
+      },
+      "consumer": {
+        "role": "secondary",
+        "displayName": "Consumer mint",
+        "tonalRamp": [
+          "oklch(15% 0.0222 176.2)",
+          "oklch(26% 0.0444 176.2)",
+          "oklch(38% 0.0666 176.2)",
+          "oklch(49% 0.0888 176.2)",
+          "oklch(61% 0.0888 176.2)",
+          "oklch(72% 0.0737 176.2)",
+          "oklch(84% 0.0524 176.2)",
+          "oklch(95% 0.0178 176.2)"
+        ]
+      },
+      "dependency": {
+        "role": "secondary",
+        "displayName": "Dependency violet",
+        "tonalRamp": [
+          "oklch(15% 0.0237 289.5)",
+          "oklch(26% 0.0474 289.5)",
+          "oklch(38% 0.0711 289.5)",
+          "oklch(49% 0.0948 289.5)",
+          "oklch(61% 0.0948 289.5)",
+          "oklch(72% 0.0787 289.5)",
+          "oklch(84% 0.0560 289.5)",
+          "oklch(95% 0.0190 289.5)"
+        ]
+      },
+      "ready": {
+        "role": "secondary",
+        "displayName": "Ready green",
+        "tonalRamp": [
+          "oklch(15% 0.0218 142.3)",
+          "oklch(26% 0.0437 142.3)",
+          "oklch(38% 0.0655 142.3)",
+          "oklch(49% 0.0874 142.3)",
+          "oklch(61% 0.0874 142.3)",
+          "oklch(72% 0.0725 142.3)",
+          "oklch(84% 0.0516 142.3)",
+          "oklch(95% 0.0175 142.3)"
+        ]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Error rose",
+        "tonalRamp": [
+          "oklch(15% 0.0260 13.0)",
+          "oklch(26% 0.0519 13.0)",
+          "oklch(38% 0.0779 13.0)",
+          "oklch(49% 0.1039 13.0)",
+          "oklch(61% 0.1039 13.0)",
+          "oklch(72% 0.0862 13.0)",
+          "oklch(84% 0.0613 13.0)",
+          "oklch(95% 0.0208 13.0)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Focus yellow",
+        "tonalRamp": [
+          "oklch(15% 0.0229 85.8)",
+          "oklch(26% 0.0458 85.8)",
+          "oklch(38% 0.0687 85.8)",
+          "oklch(49% 0.0916 85.8)",
+          "oklch(61% 0.0916 85.8)",
+          "oklch(72% 0.0760 85.8)",
+          "oklch(84% 0.0540 85.8)",
+          "oklch(95% 0.0183 85.8)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Plot graphite",
+        "tonalRamp": [
+          "oklch(15% 0.0028 260.7)",
+          "oklch(26% 0.0055 260.7)",
+          "oklch(38% 0.0083 260.7)",
+          "oklch(49% 0.0110 260.7)",
+          "oklch(61% 0.0110 260.7)",
+          "oklch(72% 0.0092 260.7)",
+          "oklch(84% 0.0065 260.7)",
+          "oklch(95% 0.0022 260.7)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel graphite",
+        "tonalRamp": [
+          "oklch(15% 0.0032 258.4)",
+          "oklch(26% 0.0065 258.4)",
+          "oklch(38% 0.0097 258.4)",
+          "oklch(49% 0.0130 258.4)",
+          "oklch(61% 0.0130 258.4)",
+          "oklch(72% 0.0108 258.4)",
+          "oklch(84% 0.0077 258.4)",
+          "oklch(95% 0.0026 258.4)"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover teal",
+        "tonalRamp": [
+          "oklch(15% 0.0064 235.0)",
+          "oklch(26% 0.0128 235.0)",
+          "oklch(38% 0.0192 235.0)",
+          "oklch(49% 0.0257 235.0)",
+          "oklch(61% 0.0257 235.0)",
+          "oklch(72% 0.0213 235.0)",
+          "oklch(84% 0.0151 235.0)",
+          "oklch(95% 0.0051 235.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider slate",
+        "tonalRamp": [
+          "oklch(15% 0.0046 254.8)",
+          "oklch(26% 0.0092 254.8)",
+          "oklch(38% 0.0138 254.8)",
+          "oklch(49% 0.0185 254.8)",
+          "oklch(61% 0.0185 254.8)",
+          "oklch(72% 0.0153 254.8)",
+          "oklch(84% 0.0109 254.8)",
+          "oklch(95% 0.0037 254.8)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Control steel",
+        "tonalRamp": [
+          "oklch(15% 0.0069 254.1)",
+          "oklch(26% 0.0139 254.1)",
+          "oklch(38% 0.0208 254.1)",
+          "oklch(49% 0.0277 254.1)",
+          "oklch(61% 0.0277 254.1)",
+          "oklch(72% 0.0230 254.1)",
+          "oklch(84% 0.0164 254.1)",
+          "oklch(95% 0.0055 254.1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ice white",
+        "tonalRamp": [
+          "oklch(15% 0.0024 252.8)",
+          "oklch(26% 0.0049 252.8)",
+          "oklch(38% 0.0073 252.8)",
+          "oklch(49% 0.0098 252.8)",
+          "oklch(61% 0.0098 252.8)",
+          "oklch(72% 0.0081 252.8)",
+          "oklch(84% 0.0058 252.8)",
+          "oklch(95% 0.0020 252.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted slate",
+        "tonalRamp": [
+          "oklch(15% 0.0050 255.6)",
+          "oklch(26% 0.0101 255.6)",
+          "oklch(38% 0.0151 255.6)",
+          "oklch(49% 0.0201 255.6)",
+          "oklch(61% 0.0201 255.6)",
+          "oklch(72% 0.0167 255.6)",
+          "oklch(84% 0.0119 255.6)",
+          "oklch(95% 0.0040 255.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Guide title"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Specimen titles"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading and instructions"
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Actions and filter options"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metric labels"
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Tabular values"
+      }
+    },
+    "motion": [
+      {
+        "name": "transition",
+        "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Control background and border changes, plus link opacity."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0s",
+        "purpose": "Apply changes immediately when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "navigation",
+        "value": "62rem"
+      },
+      {
+        "name": "vertical-plot",
+        "value": "52rem"
+      },
+      {
+        "name": "compact",
+        "value": "38rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action in a search task.",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-primary\">Select first match</button></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-primary { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hud-target, 2.75rem); border: 1px solid var(--hud-border, #626e7d); border-radius: var(--hud-radius, 5px); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); color: var(--hud-ink, #e1e6ec); background: var(--hud-panel, #1b1f25); transition: background-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)); padding: 0.5rem 1rem; cursor: pointer; background: var(--hud-accent, #89d5e4); color: var(--hud-on-accent, #102329); border-color: var(--hud-accent, #89d5e4); } .ds-primary:enabled:hover { border-color: var(--hud-accent, #89d5e4); background: var(--hud-hover, #24333c); color: var(--hud-ink, #e1e6ec); } .ds-primary:enabled:active { background: var(--hud-ink, #e1e6ec); color: var(--hud-ground, #14171c); } .ds-primary:focus-visible { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; } .ds-primary:disabled { cursor: not-allowed; color: var(--hud-muted, #a1aab6); background: var(--hud-ground, #14171c); border-color: var(--hud-line, #323942); } @media (prefers-reduced-motion: reduce) { .ds-preview { --hud-transition: 0s; } }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Companion action with a visible border.",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-secondary\">Clear selection</button></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hud-target, 2.75rem); border: 1px solid var(--hud-border, #626e7d); border-radius: var(--hud-radius, 5px); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); color: var(--hud-ink, #e1e6ec); background: var(--hud-panel, #1b1f25); transition: background-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)); padding: 0.5rem 1rem; cursor: pointer; } .ds-secondary:enabled:hover { border-color: var(--hud-accent, #89d5e4); background: var(--hud-hover, #24333c); color: var(--hud-ink, #e1e6ec); } .ds-secondary:enabled:active { background: var(--hud-ink, #e1e6ec); color: var(--hud-ground, #14171c); } .ds-secondary:focus-visible { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; } .ds-secondary:disabled { cursor: not-allowed; color: var(--hud-muted, #a1aab6); background: var(--hud-ground, #14171c); border-color: var(--hud-line, #323942); } @media (prefers-reduced-motion: reduce) { .ds-preview { --hud-transition: 0s; } }"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Lower emphasis action.",
+      "html": "<div class=\"ds-preview\"><button type=\"button\" class=\"ds-quiet\">Reset</button></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-quiet { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hud-target, 2.75rem); border: 1px solid var(--hud-border, #626e7d); border-radius: var(--hud-radius, 5px); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); color: var(--hud-ink, #e1e6ec); background: var(--hud-panel, #1b1f25); transition: background-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)); padding: 0.5rem 1rem; cursor: pointer; background: transparent; color: var(--hud-accent, #89d5e4); border-color: transparent; } .ds-quiet:enabled:hover { border-color: var(--hud-accent, #89d5e4); background: var(--hud-hover, #24333c); color: var(--hud-ink, #e1e6ec); } .ds-quiet:enabled:active { background: var(--hud-ink, #e1e6ec); color: var(--hud-ground, #14171c); } .ds-quiet:focus-visible { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; } .ds-quiet:disabled { cursor: not-allowed; color: var(--hud-muted, #a1aab6); background: var(--hud-ground, #14171c); border-color: var(--hud-line, #323942); } @media (prefers-reduced-motion: reduce) { .ds-preview { --hud-transition: 0s; } }"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Label the package search explicitly.",
+      "html": "<div class=\"ds-preview\"><label class=\"ds-field\">Find a package<input type=\"search\" autocomplete=\"off\" autocapitalize=\"none\" spellcheck=\"false\" placeholder=\"@demo/store\"></label></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-field { display: grid; gap: var(--hud-unit, 0.25rem); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); } .ds-field input { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hud-target, 2.75rem); border: 1px solid var(--hud-border, #626e7d); border-radius: var(--hud-radius, 5px); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); color: var(--hud-ink, #e1e6ec); background: var(--hud-panel, #1b1f25); transition: background-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)); width: 100%; min-width: 0; padding: 0.5rem 0.75rem; font-size: var(--hud-body, 1rem); font-weight: 400; caret-color: var(--hud-accent, #89d5e4); } .ds-field input:enabled:hover { border-color: var(--hud-accent, #89d5e4); background: var(--hud-hover, #24333c); color: var(--hud-ink, #e1e6ec); } .ds-field input:focus-visible { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; } .ds-field input::placeholder { color: var(--hud-muted, #a1aab6); opacity: 1; } .ds-field input[aria-invalid=\"true\"] { border-color: var(--hud-error, #ed97a0); } @media (prefers-reduced-motion: reduce) { .ds-preview { --hud-transition: 0s; } }"
+    },
+    {
+      "name": "Section links",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Jump between sections of the guide.",
+      "html": "<div class=\"ds-preview\"><nav class=\"ds-nav\" aria-label=\"On this page\"><a href=\"#relationships\">Relationships</a><a href=\"#foundations\">Foundations</a><a href=\"#controls\">Controls</a><a href=\"#readouts\">Readouts</a></nav></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-nav { display:flex; flex-wrap:wrap; gap:0 1.5rem; background:var(--hud-panel, #1b1f25); font-size:var(--hud-control, 0.875rem); } .ds-nav a { display:flex; align-items:center; min-height:var(--hud-target, 2.75rem); color:var(--hud-muted, #a1aab6); text-decoration:none; text-underline-offset:0.24em; } .ds-nav a:hover { color:var(--hud-accent, #89d5e4); text-decoration:underline; } .ds-nav a:focus-visible { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; }"
+    },
+    {
+      "name": "Relationship filter",
+      "kind": "custom",
+      "refersTo": "choice",
+      "description": "Use arrow keys to change direction.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-choices\" role=\"radiogroup\" aria-label=\"Show relationships\"><label><input type=\"radio\" name=\"direction\" value=\"All links\" checked>All links</label><label><input type=\"radio\" name=\"direction\" value=\"Consumers\">Consumers</label><label><input type=\"radio\" name=\"direction\" value=\"Dependencies\">Dependencies</label></div></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-choices { display:flex; flex-wrap:wrap; gap:var(--hud-unit, 0.25rem); } .ds-choices label { display: inline-flex; align-items: center; justify-content: center; min-height: var(--hud-target, 2.75rem); border: 1px solid var(--hud-border, #626e7d); border-radius: var(--hud-radius, 5px); font: 500 var(--hud-control, 0.875rem)/1.4 var(--hud-sans, system-ui, sans-serif); color: var(--hud-ink, #e1e6ec); background: var(--hud-panel, #1b1f25); transition: background-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)), border-color var(--hud-transition, 160ms cubic-bezier(0.16, 1, 0.3, 1)); position:relative; flex:auto; color:var(--hud-muted, #a1aab6); border-color:transparent; padding:0.5rem 0.75rem; cursor:pointer; box-sizing:border-box; } .ds-choices input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; } .ds-choices label:has(:checked) { background: var(--hud-hover, #24333c); color:var(--hud-accent, #89d5e4); border-color: var(--hud-accent, #89d5e4); font-weight:500; } .ds-choices label:has(:enabled):hover { border-color: var(--hud-accent, #89d5e4); background: var(--hud-hover, #24333c); color: var(--hud-ink, #e1e6ec); } .ds-choices label:has(:checked):hover { text-decoration:underline; text-underline-offset:0.25em; } .ds-choices label:has(:enabled):active { background: var(--hud-ink, #e1e6ec); color: var(--hud-ground, #14171c); } .ds-choices label:has(:focus-visible) { outline: 2px solid var(--hud-focus, #f4d592); outline-offset: 3px; } @media (forced-colors: active) { .ds-choices label:has(:checked) { text-decoration:underline; } } @media (prefers-reduced-motion: reduce) { .ds-preview { --hud-transition: 0s; } }"
+    },
+    {
+      "name": "Frame and graph key",
+      "kind": "card",
+      "refersTo": "frame",
+      "description": "Pair each relationship with a distinct marker and a label.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-frame\"><div class=\"ds-legend\"><span class=\"ds-key\" data-kind=\"consumer\">Consumer</span><span class=\"ds-key\" data-kind=\"selected\">Selected package</span><span class=\"ds-key\" data-kind=\"dependency\">Dependency</span></div></div></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-frame { position: relative; background: var(--hud-panel, #1b1f25); border: 1px solid var(--hud-line, #323942); padding: 1.5rem; } .ds-frame::before, .ds-frame::after { content: \"\"; position: absolute; width: 0.75rem; height: 0.75rem; border: solid var(--hud-accent, #89d5e4); pointer-events: none; } .ds-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; } .ds-frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; } .ds-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:0.5rem 2.5rem; } .ds-key { display: inline-flex; align-items: center; gap: 0.625rem; font: 500 var(--hud-control, 0.875rem)/1.5 var(--hud-sans, system-ui, sans-serif); color: var(--hud-muted, #a1aab6); } .ds-key::before { content: \"\"; flex: none; width: 0.45rem; height: 0.45rem; border: 1px solid currentColor; border-radius: 50%; } .ds-key[data-kind=\"consumer\"] { color: var(--hud-consumer, #78cdb8); } .ds-key[data-kind=\"consumer\"]::before { background:currentColor; border-radius: 0; transform: rotate(45deg); } .ds-key[data-kind=\"dependency\"] { color: var(--hud-dependency, #b5adf0); } .ds-key[data-kind=\"dependency\"]::before { background:currentColor; border-radius: 0; } .ds-key[data-kind=\"selected\"] { color: var(--hud-accent, #89d5e4); } .ds-key[data-kind=\"selected\"]::before { outline: 1px solid currentColor; outline-offset: 2px; }"
+    },
+    {
+      "name": "Metric",
+      "kind": "custom",
+      "refersTo": "metric",
+      "description": "Keep the measurement beside its value.",
+      "html": "<div class=\"ds-preview\"><dl class=\"ds-metric\"><dt>Consumers</dt><dd>2</dd></dl></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-metric { margin:0; } .ds-metric dt { font: 500 var(--hud-label, 0.75rem)/1.5 var(--hud-mono, \"JetBrains Mono\", ui-monospace, monospace); color: var(--hud-muted, #a1aab6); text-transform: uppercase; letter-spacing: 0.08em; } .ds-metric dd { margin: var(--hud-unit, 0.25rem) 0 0; font: 500 var(--hud-heading, 1.5rem)/1.2 var(--hud-mono, \"JetBrains Mono\", ui-monospace, monospace); }"
+    },
+    {
+      "name": "Catalog feedback",
+      "kind": "custom",
+      "refersTo": "status-ready",
+      "description": "Distinguish progress, completion, absence and failure.",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-states\"><span class=\"ds-status\" data-tone=\"pending\">Loading release catalog…</span><span class=\"ds-status\" data-tone=\"ready\">Catalog loaded</span><span class=\"ds-status\" data-tone=\"empty\">No direct consumers in this index</span><span class=\"ds-status\" data-tone=\"error\">Refresh failed. Retry to update the snapshot.</span></div></div>",
+      "css": ".ds-preview { background: var(--hud-ground, #14171c); color: var(--hud-ink, #e1e6ec); padding: 1rem; font: var(--hud-body, 1rem)/1.55 var(--hud-sans, system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-states { display:grid; gap:0.5rem; } .ds-status { display: inline-flex; align-items: center; gap: 0.625rem; font: 500 var(--hud-control, 0.875rem)/1.5 var(--hud-sans, system-ui, sans-serif); color: var(--hud-muted, #a1aab6); } .ds-status::before { content: \"\"; flex: none; width: 0.45rem; height: 0.45rem; border: 1px solid currentColor; border-radius: 50%; } .ds-status[data-tone=\"ready\"] { color: var(--hud-ready, #9ecd99); } .ds-status[data-tone=\"pending\"] { color: var(--hud-accent, #89d5e4); } .ds-status[data-tone=\"pending\"]::before { border-style: dotted; } .ds-status[data-tone=\"error\"] { color: var(--hud-error, #ed97a0); } .ds-status[data-tone=\"error\"]::before { border-radius: 0; transform: rotate(45deg); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The dependency plot",
+    "overview": "An incoming arrow starts at a consumer of the selected package. An outgoing arrow ends at a dependency it declares. The target stays still as the developer filters the view. A plain-language caption names the packages on each visible path.\n\nThis system applies to the opt-in [HUD guide](design-system.html) and its [React atoms](src/design-system/atoms.tsx). The existing Explorer SPA has its own styles. See the [integration guide](../../.docs/development/design-system.md) for setup and shadcn references.",
+    "keyCharacteristics": [
+      "Fine cyan brackets frame the plot. A ring and four short ticks locate the selected point.",
+      "Diamonds and squares distinguish the two ends of a declaration.",
+      "Short instructions sit beside controls. Package identifiers and counts use fixed-width type."
+    ],
+    "rules": [
+      {
+        "name": "The Direction Rule",
+        "body": "Point every arrow from consumer to dependency. Repeat the relationship in text so it survives a change of palette.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do give each task one primary action.",
+      "Do label example data and state what each count measures.",
+      "Do check the selected filter and link direction with forced colors enabled."
+    ],
+    "donts": [
+      "Don't rely on color alone to distinguish a consumer from a dependency.",
+      "Don't move the graph when a filter only changes emphasis.",
+      "Don't clear a usable snapshot when a refresh fails."
+    ]
+  }
+}

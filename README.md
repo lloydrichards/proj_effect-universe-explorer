@@ -7,7 +7,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:3000](http://127.0.0.1:3000). The worker fetches the [upstream release catalog](https://github.com/jpowersdev/effect-universe/blob/main/data/releases.json) on page load. The initial view reports the indexed package and release counts, indexed dependency pairs, and weakly connected groups. A group counts two or more connected packages. Singleton packages have their own count.
+Open [localhost:3000](http://127.0.0.1:3000). The worker fetches the [upstream release catalog](https://github.com/jpowersdev/effect-universe/blob/main/data/releases.json) on page load. Search for a package or select it on the force map to inspect dependency declarations and indexed consumers. Use **Center** to move to the selected package at the current zoom. **Clear selection**, Escape, or empty map space clears the highlight in place.
 
 ```sh
 bun run check
